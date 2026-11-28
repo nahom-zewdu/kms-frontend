@@ -3,7 +3,7 @@
 ## Overview
 
 Authentication uses Supabase email/password auth with server-side session management.
-The app stores a Supabase session cookie on the server and protects private routes with middleware.
+The app stores a Supabase session cookie on the server and protects private routes with proxy.
 
 ## Signup flow
 
@@ -37,9 +37,9 @@ The app stores a Supabase session cookie on the server and protects private rout
 - `lib/supabase-server.ts` creates a server-side Supabase client with cookie helpers from `next/headers`.
 - This client is used in all auth routes and protected server components.
 
-## Middleware protection
+## Proxy protection
 
-- `middleware.ts` checks the authenticated user with Supabase.
+- `proxy.ts` checks the authenticated user with Supabase.
 - It redirects unauthenticated users away from `/dashboard` to `/login`.
 - It redirects authenticated users away from `/login` and `/signup` to `/dashboard`.
 
