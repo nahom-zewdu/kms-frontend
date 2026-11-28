@@ -11,7 +11,7 @@
   - `supabase-server.ts` — Supabase SSR client with cookie sync
   - `supabase-admin.ts` — Supabase admin client using service role key
   - `auth.ts` — helper to load authenticated user + profile context
-- `middleware.ts` — protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`
+- `proxy.ts` — protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`
 
 ## Authentication flow
 
@@ -46,7 +46,7 @@
 - Login: `/login` posts to `/api/auth/login`.
 - Logout: `/api/auth/logout` invalidates the session.
 - Server session cookie is managed with `@supabase/ssr` and `cookies()`.
-- `middleware.ts` protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`.
+- `proxy.ts` protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`.
 
 ## Supabase Clients
 - `lib/supabase-server.ts` - creates a server-side Supabase client with cookie sync.
