@@ -1,6 +1,5 @@
 import { getUserContext } from '@/lib/auth';
 import { createServerSupabase } from '@/lib/supabase-server';
-import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -44,11 +43,9 @@ export default async function PlaybooksPage({
       ) : playbooks && playbooks.length > 0 ? (
         <div className="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-2">
           {playbooks.map((playbook: { id: string; title: string; generated_for?: string; created_at: string; role: string }) => (
-            <Link
+            <article
               key={playbook.id}
-              href={`/onboard/${encodeURIComponent(playbook.role)}`}
-              className="kms-card min-w-0 p-4 transition-colors hover:border-zinc-700 hover:bg-zinc-900/40 sm:p-5"
-            >
+              className="kms-card min-w-0 p-4 sm:p-5"
               <div className="break-words text-base font-medium">{playbook.title}</div>
               <div className="mt-1 break-words text-sm text-zinc-500">
                 {playbook.generated_for ? `For ${playbook.generated_for}` : 'New hire'}
@@ -56,7 +53,7 @@ export default async function PlaybooksPage({
               <div className="mt-4 text-xs text-zinc-600">
                 Created {new Date(playbook.created_at).toLocaleDateString()}
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       ) : (
