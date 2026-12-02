@@ -110,11 +110,7 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
   const installationId = isLoading ? null : result?.installationId ?? null;
   const error = isLoading ? '' : result?.error ?? '';
 
-  const githubAppSlug = process.env.NEXT_PUBLIC_GITHUB_APP_SLUG;
-  const canConfigureGitHub = Boolean(installationId || githubAppSlug);
-
   const openGitHubConfig = () => {
-    if (!canConfigureGitHub) return;
     if (installationId) {
       window.open(
         `https://github.com/settings/installations/${installationId}`,
@@ -123,11 +119,8 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
       );
       return;
     }
-    window.open(
-      `https://github.com/apps/${githubAppSlug}/installations/new`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+
+    window.location.href = `/api/integrations/github/start?companyId=${encodeURIComponent(companyId)}`;
   };
 
   async function queueIndex(repo: Repo) {
@@ -207,10 +200,9 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
         <button
           type="button"
           onClick={openGitHubConfig}
-          disabled={!canConfigureGitHub}
-          className="kms-btn-secondary min-h-10 whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
+          className="kms-btn-secondary min-h-10 whitespace-nowrap"
         >
-          {canConfigureGitHub ? 'Configure on GitHub' : 'GitHub App not configured'}
+          {installationId ? 'Configure on GitHub' : 'Install GitHub App'}
         </button>
       </div>
 
