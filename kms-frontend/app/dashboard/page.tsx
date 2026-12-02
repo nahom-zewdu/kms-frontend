@@ -1,6 +1,6 @@
 import { getUserContext } from '@/lib/auth';
 import Link from 'next/link';
-import { Plus, Building2 } from 'lucide-react';
+import { ArrowUpRight, Building2, Plus } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -9,7 +9,7 @@ export default async function DashboardPage() {
   if (!user) return null;
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Workspaces"
         description="Choose a workspace to explore its codebase and onboarding ramp."
@@ -28,30 +28,46 @@ export default async function DashboardPage() {
           description="Create a workspace to connect a repository and build your first Ramp."
           action={
             <Link href="/dashboard/companies/new" className="kms-btn-primary">
-              Create company
+              Create workspace
             </Link>
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {user.companies.map((company) => (
-            <Link
-              key={company.id}
-              href={`/dashboard/c/${company.id}`}
-              className="kms-card p-5 transition-colors hover:border-zinc-700 hover:bg-zinc-900/40"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <h2 className="truncate text-base font-medium text-white">{company.name}</h2>
-                  <p className="mt-1 text-sm capitalize text-zinc-500">
-                    {company.role} {company.is_owner && '· Owner'}
-                  </p>
+        <section aria-labelledby="workspace-list-heading">
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <h2 id="workspace-list-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-600">
+              Your workspaces
+            </h2>
+            <span className="text-xs tabular-nums text-zinc-600">
+              {user.companies.length} {user.companies.length === 1 ? 'workspace' : 'workspaces'}
+            </span>
+          </div>
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+            {user.companies.map((company) => (
+              <Link
+                key={company.id}
+                href={`/dashboard/c/${company.id}`}
+                className="group kms-card flex min-w-0 items-start gap-4 p-5 transition hover:border-zinc-700 hover:bg-zinc-900/40"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-zinc-800 bg-zinc-950 text-zinc-500">
+                  <Building2 className="h-4 w-4" />
                 </div>
-                <Building2 className="h-4 w-4 shrink-0 text-zinc-600" />
-              </div>
-            </Link>
-          ))}
-        </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-base font-medium text-white">{company.name}</h3>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="border border-zinc-800 px-2 py-0.5 text-[11px] capitalize text-zinc-500">
+                      {company.role}
+                    </span>
+                    {company.is_owner && (
+                      <span className="text-[11px] text-zinc-600">Owner</span>
+                    )}
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-700 transition group-hover:text-zinc-300" />
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );
