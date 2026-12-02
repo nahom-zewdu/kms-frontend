@@ -4,6 +4,7 @@ import { getUserContext } from '@/lib/auth';
 import { PageHeader } from '@/components/ui/PageHeader';
 import AccountProfileForm from './AccountProfileForm';
 import AccountPasswordForm from './AccountPasswordForm';
+import { WorkspaceSwitchLink } from '@/components/layout/WorkspaceSwitchLink';
 
 export default async function AccountSettingsPage() {
   const user = await getUserContext();
@@ -48,12 +49,13 @@ export default async function AccountSettingsPage() {
             <ul className="mt-4 divide-y divide-zinc-800">
               {user.companies.map((company) => (
                 <li key={company.id} className="flex items-center justify-between gap-4 py-3">
-                  <Link
-                    href={`/dashboard/switch/${company.id}`}
+                  <WorkspaceSwitchLink
+                    companyId={company.id}
+                    href={`/dashboard/c/${company.id}`}
                     className="min-w-0 truncate text-sm font-medium text-zinc-200 hover:text-white"
                   >
                     {company.name}
-                  </Link>
+                  </WorkspaceSwitchLink>
                   <span className="shrink-0 text-xs capitalize text-zinc-500">{company.role}</span>
                 </li>
               ))}
