@@ -44,7 +44,7 @@ export function CompanySidebar({
               className="inline-flex items-center gap-1.5 text-xs text-zinc-600 hover:text-zinc-300"
             >
               <ArrowLeft className="h-3 w-3" />
-              All companies
+              All workspaces
             </Link>
           )}
           <button
