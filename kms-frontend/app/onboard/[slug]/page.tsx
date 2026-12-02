@@ -44,5 +44,25 @@ export default async function PlaybookPage({ params }: Props) {
     }
   }
 
-  return <PlaybookViewer playbook={playbookContent} role={roleKey} />;
+  if (
+    !playbookContent ||
+    typeof playbookContent !== 'object' ||
+    !('title' in playbookContent) ||
+    typeof playbookContent.title !== 'string' ||
+    !('welcome_message' in playbookContent) ||
+    typeof playbookContent.welcome_message !== 'string' ||
+    !('sections' in playbookContent) ||
+    !Array.isArray(playbookContent.sections) ||
+    playbookContent.sections.some(
+      (section) =>
+        !section ||
+        typeof section !== 'object' ||
+        !('title' in section) ||
+        typeof section.title !== 'string'
+    )
+  ) {
+    notFound();
+  }
+
+  return <PlaybookViewer playbook={playbookContent as { title: string; welcome_message: string; sections: { title: string; content: unknown }[] }} role={roleKey} />;
 }
