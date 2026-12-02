@@ -57,7 +57,7 @@ Use the same public origin for GitHub App **Callback / Setup URL** as `NEXT_PUBL
 | `/login`, `/signup` | Public |
 | `/dashboard` | Workspace overview |
 | `/dashboard/settings` | Personal profile and sign-in security |
-| `/dashboard/switch/[companyId]` | Authenticated workspace switch and active-context update |
+| `POST /api/companies/switch` | Authenticated workspace switch and active-context update |
 | `/dashboard/subscription` | Current plan status (billing disabled) |
 | `/dashboard/c/[companyId]` | Company overview |
 | `/dashboard/c/[companyId]/playbooks` | Legacy playbooks (read-only list) |
