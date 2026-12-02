@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, Users } from 'lucide-react';
+import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, UserRound } from 'lucide-react';
 import { NavItem } from './NavItem';
 import { useSidebarCollapsed, useSidebarUi } from './sidebar-state';
 import { usePathname } from 'next/navigation';
@@ -127,7 +127,7 @@ export function GlobalSidebar({
             </div>
           )}
           <NavItem href="/dashboard/subscription" label="Plan" icon={CreditCard} collapsed={collapsed} />
-          <NavItem href="/dashboard/settings" label="Account" icon={Users} collapsed={collapsed} />
+          <NavItem href="/dashboard/settings" label="Account" icon={UserRound} collapsed={collapsed} />
         </div>
       </nav>
 
