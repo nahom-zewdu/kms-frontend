@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createServerSupabase();
-  const companyId = `comp_${Date.now()}`;
+  const companyId = `comp_${crypto.randomUUID()}`;
 
   const { data: createdCompanyId, error } = await supabase.rpc('create_company_with_owner', {
     p_company_id: companyId,
