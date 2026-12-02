@@ -27,8 +27,8 @@ export default async function SettingsPage({
   return (
     <div>
       <PageHeader
-        title="Integrations"
-        description={`Connect the tools that provide engineering context to ${membership.name}.`}
+        title="Workspace settings"
+        description={`Manage ${membership.name} and connect engineering tools.`}
       />
 
       <div className="space-y-4">
