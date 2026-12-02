@@ -77,6 +77,7 @@ export default function LoginPage() {
         <input
           id="email"
           type="email"
+          maxLength={254}
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -90,6 +91,7 @@ export default function LoginPage() {
         <input
           id="password"
           type="password"
+          maxLength={128}
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
