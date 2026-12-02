@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 
 export default async function SettingsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ companyId: string }>;
   searchParams: Promise<{ integration_error?: string }>;
