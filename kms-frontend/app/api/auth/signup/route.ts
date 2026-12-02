@@ -19,14 +19,17 @@ function logAuthError(context: string, error: unknown) {
 }
 
 function validateSignupInput(email: string, password: string, name: string) {
-  if (!emailRegex.test(email)) {
+  if (email.length > 254 || !emailRegex.test(email)) {
     return 'Enter a valid email address.';
+  }
+  if (password.length > 128) {
+    return 'Password must be 128 characters or fewer.';
   }
   if (!passwordRegex.test(password)) {
     return 'Password must be at least 8 characters and include at least one number.';
   }
-  if (name.trim().length < 2) {
-    return 'Name must include at least two characters.';
+  if (name.trim().length < 2 || name.trim().length > 80) {
+    return 'Name must be between 2 and 80 characters.';
   }
   return null;
 }
