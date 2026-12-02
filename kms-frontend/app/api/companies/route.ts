@@ -37,7 +37,8 @@ export async function POST(request: Request) {
   });
 
   if (error || !createdCompanyId) {
-    return NextResponse.json({ error: error?.message || 'Company creation failed' }, { status: 500 });
+    console.error('[api/companies:post]', error?.message || 'RPC returned no company id');
+    return NextResponse.json({ error: 'Workspace creation failed. Please try again.' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true, company_id: createdCompanyId });
