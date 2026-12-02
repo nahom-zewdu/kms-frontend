@@ -30,7 +30,7 @@ export const getUserContext = cache(async function getUserContext() {
     .maybeSingle();
 
   if (profileError) {
-    throw new Error(`Failed to load account profile: ${profileError.message}`);
+    console.error('[auth] profile lookup failed:', profileError.message);
   }
 
   // Get all companies the user belongs to
