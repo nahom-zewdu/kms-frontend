@@ -11,12 +11,12 @@ export default async function DashboardPage() {
   return (
     <div>
       <PageHeader
-        title="Companies"
-        description="Select a company to manage onboarding paths."
+        title="Workspaces"
+        description="Choose a workspace to explore its codebase and onboarding ramp."
         actions={
           <Link href="/dashboard/companies/new" className="kms-btn-primary">
             <Plus className="h-4 w-4" />
-            Create company
+            Create workspace
           </Link>
         }
       />
@@ -24,8 +24,8 @@ export default async function DashboardPage() {
       {user.companies.length === 0 ? (
         <EmptyState
           icon={Building2}
-          title="No companies yet"
-          description="Create your first company to start a first-week path."
+          title="No workspaces yet"
+          description="Create a workspace to connect a repository and build your first Ramp."
           action={
             <Link href="/dashboard/companies/new" className="kms-btn-primary">
               Create company
