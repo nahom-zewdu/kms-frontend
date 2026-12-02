@@ -1,5 +1,6 @@
 import { getUserContext } from '@/lib/auth';
 import IntegrationCard from './IntegrationCard';
+import WorkspaceNameForm from './WorkspaceNameForm';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export default async function SettingsPage({
