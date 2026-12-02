@@ -411,7 +411,7 @@ export function StepWorkspace({
           >
             ← Full path
           </Link>
-          <span>Day {String(step.order).padStart(2, '0')}</span>
+          <span>Step {String(step.order).padStart(2, '0')}</span>
         </div>
 
         <header className="mb-10 border-b border-zinc-900 pb-8">
