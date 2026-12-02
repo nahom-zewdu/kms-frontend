@@ -1,10 +1,30 @@
 import { redirect } from 'next/navigation';
 import { getUserContext } from '@/lib/auth';
+import { createServerSupabase } from '@/lib/supabase-server';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export default async function PlanPage() {
   const user = await getUserContext();
   if (!user) redirect('/login');
+
+  let usage = 'No workspace selected';
+  if (user.activeCompany) {
+    const supabase = await createServerSupabase();
+    const { count, error } = await supabase
+      .from('playbooks')
+      .select('id', { count: 'exact', head: true })
+      .eq('company_id', user.activeCompany.id)
+      .eq('is_active', true);
+
+    if (error) {
+      console.error('[plan] legacy playbook usage query failed:', error.message);
+      usage = 'Usage unavailable';
+    } else {
+      usage = user.plan === 'pro'
+        ? `${count ?? 0} active · no plan limit`
+        : `${count ?? 0} active · 10 plan limit`;
+    }
+  }
 
   return (
     <div className="min-w-0">
@@ -30,11 +50,7 @@ export default async function PlanPage() {
 
         <div className="mt-6 border-t border-zinc-800 pt-5">
           <div className="text-sm font-medium text-zinc-200">Legacy playbooks</div>
-          <p className="mt-1 text-sm text-zinc-500">
-            {user.maxPlaybooks === null
-              ? `${user.activePlaybooks} active · no plan limit recorded`
-              : `${user.activePlaybooks} active · ${user.maxPlaybooks} plan limit`}
-          </p>
+          <p className="mt-1 text-sm text-zinc-500">{usage}</p>
         </div>
 
         <p className="mt-6 text-sm leading-6 text-zinc-500">
