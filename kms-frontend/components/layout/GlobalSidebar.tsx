@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, Settings } from 'lucide-react';
+import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, Users } from 'lucide-react';
 import { NavItem } from './NavItem';
 import { useSidebarCollapsed, useSidebarUi } from './sidebar-state';
 import { usePathname } from 'next/navigation';
@@ -69,7 +69,7 @@ export function GlobalSidebar({
         <div>
           {!collapsed && (
             <div className="mb-2 px-3 text-[11px] uppercase tracking-widest text-zinc-600">
-              Companies
+              Workspaces
             </div>
           )}
           <div className="space-y-0.5">
@@ -105,8 +105,8 @@ export function GlobalSidebar({
             })}
             <Link
               href="/dashboard/companies/new"
-              title={collapsed ? 'New company' : undefined}
-              aria-label={collapsed ? 'New company' : undefined}
+              title={collapsed ? 'Create workspace' : undefined}
+              aria-label={collapsed ? 'Create workspace' : undefined}
               aria-current={pathname === '/dashboard/companies/new' ? 'page' : undefined}
               onClick={closeMobile}
               className={[
@@ -115,7 +115,7 @@ export function GlobalSidebar({
               ].join(' ')}
             >
               <Plus className="h-3.5 w-3.5" />
-              {!collapsed && 'New company'}
+              {!collapsed && 'Create workspace'}
             </Link>
           </div>
         </div>
@@ -127,7 +127,7 @@ export function GlobalSidebar({
             </div>
           )}
           <NavItem href="/dashboard/subscription" label="Plan" icon={CreditCard} collapsed={collapsed} />
-          <NavItem href="/dashboard/settings" label="Settings" icon={Settings} collapsed={collapsed} />
+          <NavItem href="/dashboard/settings" label="Team access" icon={Users} collapsed={collapsed} />
         </div>
       </nav>
 

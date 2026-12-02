@@ -50,8 +50,8 @@ export default async function RampIndexPage({
     <div className="min-w-0 max-w-5xl">
       <PageHeader
         kicker="Company"
-        title="First 7 Days"
-        description="Live onboarding paths that connect modules, risks, and owners."
+        title="Ramp"
+        description="Help a new engineer understand this codebase, follow key implementation paths, and find a safe place to start."
       />
 
       <section aria-labelledby="active-ramps-heading" className="mb-8">
@@ -91,8 +91,8 @@ export default async function RampIndexPage({
         ) : (
           <EmptyState
             icon={Route}
-            title="No active ramps yet"
-            description="Generate one after a repository baseline is synced."
+            title="No Ramp paths yet"
+            description="Once a repository is indexed, generate a guided onboarding path grounded in its code."
           />
         )}
       </section>
@@ -106,13 +106,13 @@ export default async function RampIndexPage({
           <GenerateRampForm companyId={companyId} />
         ) : (
           <div className="kms-card space-y-2 p-4 sm:p-5">
-            <h2 className="text-sm font-medium text-zinc-200">Repository baseline required</h2>
+            <h2 className="text-sm font-medium text-zinc-200">Connect and index a repository</h2>
             <p className="text-sm leading-6 text-zinc-500">
               Ramp plans are generated from indexed repository evidence. Connect GitHub and finish indexing at least one repository before generating a plan.
             </p>
             {membership.role === 'admin' ? (
               <Link href={`/dashboard/c/${companyId}/settings`} className="kms-btn-secondary inline-flex mt-2">
-                Configure GitHub indexing
+                Connect GitHub
               </Link>
             ) : (
               <p className="text-xs text-zinc-600">Ask a company admin to connect GitHub and index a repository.</p>

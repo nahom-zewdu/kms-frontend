@@ -1,7 +1,6 @@
 import { getUserContext } from '@/lib/auth';
 import { createServerSupabase } from '@/lib/supabase-server';
-import Link from 'next/link';
-import { Plus, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -33,16 +32,8 @@ export default async function PlaybooksPage({
   return (
     <div>
       <PageHeader
-        title="Playbooks"
-        description="Onboarding playbooks for this company."
-        actions={
-          membership.role !== 'member' ? (
-            <Link href={`/dashboard/c/${companyId}/playbooks/new`} className="kms-btn-primary">
-              <Plus className="h-4 w-4" />
-              New playbook
-            </Link>
-          ) : undefined
-        }
+        title="Legacy playbooks"
+        description="Existing role-based onboarding content. Ramp is the recommended way to create codebase-grounded onboarding paths."
       />
 
       {error ? (
@@ -52,10 +43,9 @@ export default async function PlaybooksPage({
       ) : playbooks && playbooks.length > 0 ? (
         <div className="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-2">
           {playbooks.map((playbook: { id: string; title: string; generated_for?: string; created_at: string; role: string }) => (
-            <Link
+            <article
               key={playbook.id}
-              href={`/onboard/${encodeURIComponent(playbook.role)}`}
-              className="kms-card min-w-0 p-4 transition-colors hover:border-zinc-700 hover:bg-zinc-900/40 sm:p-5"
+              className="kms-card min-w-0 p-4 sm:p-5"
             >
               <div className="break-words text-base font-medium">{playbook.title}</div>
               <div className="mt-1 break-words text-sm text-zinc-500">
@@ -64,14 +54,14 @@ export default async function PlaybooksPage({
               <div className="mt-4 text-xs text-zinc-600">
                 Created {new Date(playbook.created_at).toLocaleDateString()}
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       ) : (
         <EmptyState
           icon={BookOpen}
-          title="No playbooks yet"
-          description="Create the first onboarding playbook for this company."
+          title="No legacy playbooks"
+          description="This workspace has no legacy playbooks. Use Ramp to generate onboarding from indexed repository evidence."
         />
       )}
     </div>

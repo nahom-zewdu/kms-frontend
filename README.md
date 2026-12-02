@@ -1,13 +1,13 @@
 # KMS Frontend
 
-Next.js app for KMS: auth, multi-company workspaces, onboarding playbooks, and per-company integrations (Slack, GitHub App).
+Next.js app for KMS: auth, multi-workspace onboarding through Ramp, legacy playbooks, and per-workspace integrations (Slack, GitHub App).
 
 ## Features
 
 - Email/password auth (Supabase)
 - Multiple companies per user; roles: admin / manager / member
-- **Global** dashboard: overview, companies, plan, account settings
-- **Company** workspace: overview, playbooks, members, settings (integrations), analytics (nav ready)
+- **Global** dashboard: overview, workspaces, plan, team access
+- **Company** workspace: overview, Ramp, legacy playbooks, members, integrations
 - Slack + GitHub App connection per company
 - Collapsible context-aware sidebars (global vs company)
 
@@ -55,13 +55,13 @@ Use the same public origin for GitHub App **Callback / Setup URL** as `NEXT_PUBL
 | Path | Scope |
 |------|--------|
 | `/login`, `/signup` | Public |
-| `/dashboard` | Global overview |
+| `/dashboard` | Workspace overview |
 | `/dashboard/subscription` | Plan |
 | `/dashboard/c/[companyId]` | Company overview |
-| `/dashboard/c/[companyId]/playbooks` | Playbooks |
+| `/dashboard/c/[companyId]/playbooks` | Legacy playbooks (read-only list) |
 | `/dashboard/c/[companyId]/members` | Members |
-| `/dashboard/c/[companyId]/settings` | Integrations & company settings |
-| `/onboard/[slug]` | Playbook viewer (legacy/public link patterns as implemented) |
+| `/dashboard/c/[companyId]/settings` | Integrations |
+| `/onboard/[slug]` | Legacy authenticated playbook viewer; uses the active workspace |
 
 ## Integrations UX
 

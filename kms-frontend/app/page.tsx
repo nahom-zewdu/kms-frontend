@@ -29,7 +29,7 @@ const steps = [
     number: '03',
     title: 'Give people a place to start',
     description:
-      'Turn that evidence into a focused first-week path instead of a pile of docs to read.',
+      'Turn that evidence into a focused onboarding path instead of a pile of docs to read.',
     icon: Sparkles,
   },
 ];
@@ -125,10 +125,10 @@ export default function Home() {
                   <span className="h-2 w-2 rounded-full bg-zinc-700" />
                   <span className="h-2 w-2 rounded-full bg-zinc-700" />
                 </div>
-                <span className="ml-3 text-[11px] text-zinc-600">KMS / First 7 Days</span>
+                <span className="ml-3 text-[11px] text-zinc-600">KMS / Ramp</span>
               </div>
               <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-700">
-                Engineering ramp
+                Codebase onboarding
               </span>
             </div>
 
@@ -137,9 +137,8 @@ export default function Home() {
                 <div className="mb-7 text-xs font-medium text-white">Acme Engineering</div>
                 <div className="space-y-1 text-xs">
                   <div className="rounded-lg px-3 py-2 text-zinc-600">Overview</div>
-                  <div className="rounded-lg bg-white/[0.07] px-3 py-2 text-white">First 7 Days</div>
-                  <div className="rounded-lg px-3 py-2 text-zinc-600">Playbooks</div>
-                  <div className="rounded-lg px-3 py-2 text-zinc-600">Knowledge Health</div>
+                  <div className="rounded-lg bg-white/[0.07] px-3 py-2 text-white">Ramp</div>
+                  <div className="rounded-lg px-3 py-2 text-zinc-600">Legacy playbooks</div>
                 </div>
               </aside>
 
@@ -150,14 +149,14 @@ export default function Home() {
                       Software Engineer
                     </div>
                     <h2 className="mt-2 text-xl font-medium tracking-tight text-white sm:text-2xl">
-                      Your first 7 days
+                      Your Ramp
                     </h2>
                     <p className="mt-1 text-xs text-zinc-600">
                       A focused path through the systems you&apos;ll need first.
                     </p>
                   </div>
                   <div className="hidden rounded-full border border-zinc-800 px-3 py-1.5 text-[10px] text-zinc-500 sm:block">
-                    4 learning units
+                    Example path
                   </div>
                 </div>
 
