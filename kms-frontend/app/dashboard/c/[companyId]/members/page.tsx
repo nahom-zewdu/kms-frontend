@@ -20,7 +20,12 @@ export default async function MembersPage({
 
   return (
     <div>
-      <PageHeader title="Members" description="Manage workspace access. Changes apply only to this workspace." />
+      <PageHeader
+        title="Members"
+        description={membership.role === 'admin'
+          ? 'Manage access to this workspace. Changes do not affect other workspaces.'
+          : 'View workspace members. Only admins can change roles or remove access.'}
+/>
 
       <div className="space-y-6">
         {membership.role === 'admin' && (
