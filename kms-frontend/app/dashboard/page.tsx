@@ -46,7 +46,7 @@ export default async function DashboardPage() {
             {user.companies.map((company) => (
               <Link
                 key={company.id}
-                href={`/dashboard/c/${company.id}`}
+                href={`/dashboard/switch/${company.id}`}
                 className="group kms-card flex min-w-0 items-start gap-4 p-5 transition hover:border-zinc-700 hover:bg-zinc-900/40"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-zinc-800 bg-zinc-950 text-zinc-500">
