@@ -46,6 +46,7 @@ export default async function PlaybooksPage({
             <article
               key={playbook.id}
               className="kms-card min-w-0 p-4 sm:p-5"
+            >
               <div className="break-words text-base font-medium">{playbook.title}</div>
               <div className="mt-1 break-words text-sm text-zinc-500">
                 {playbook.generated_for ? `For ${playbook.generated_for}` : 'New hire'}
