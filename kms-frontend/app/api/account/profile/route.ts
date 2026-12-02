@@ -24,6 +24,10 @@ export async function PATCH(request: Request) {
     );
   }
 
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return NextResponse.json({ error: 'Account profile updates are not configured.' }, { status: 503 });
+  }
+
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
     .from('profiles')
