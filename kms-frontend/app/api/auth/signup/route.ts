@@ -67,10 +67,21 @@ async function createUser(email: string, password: string, name: string) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const email = body?.email?.toString().trim();
-  const password = body?.password?.toString();
-  const name = body?.name?.toString().trim();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'A valid JSON body is required.' }, 400);
+  }
+
+  if (!body || typeof body !== 'object') {
+    return jsonResponse({ ok: false, error: 'Name, email, and password are required.' }, 400);
+  }
+
+  const values = body as { email?: unknown; password?: unknown; name?: unknown };
+  const email = typeof values.email === 'string' ? values.email.trim() : '';
+  const password = typeof values.password === 'string' ? values.password : '';
+  const name = typeof values.name === 'string' ? values.name.trim() : '';
 
   if (!email || !password || !name) {
     return jsonResponse({ ok: false, error: 'Name, email, and password are required.' }, 400);
