@@ -63,6 +63,12 @@ Use the same public origin for GitHub App **Callback / Setup URL** as `NEXT_PUBL
 | `/dashboard/c/[companyId]/settings` | Workspace name and integrations (admin) |
 | `/onboard/[slug]` | Legacy authenticated playbook viewer; uses the active workspace |
 
+## Product boundaries
+
+- Email invitations and invitation acceptance are not implemented; the UI does not report invitations as sent.
+- Self-serve billing, checkout, invoices, and plan changes are not enabled.
+- Workspace rename and personal profile/password updates are available; workspace deletion and owner transfer are intentionally not exposed.
+
 ## Integrations UX
 
 1. Open company **Settings**.
