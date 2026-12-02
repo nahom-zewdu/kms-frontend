@@ -208,8 +208,9 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
 
       {repos.length === 0 ? (
         <p className="text-sm text-zinc-500" role="status">
-          No repositories on this installation. Use &quot;Configure on GitHub&quot; to add
-          repos.
+          {installationId
+            ? 'No repositories are selected. Use Configure on GitHub to add repositories to this installation.'
+            : 'Install the GitHub App to choose which repositories KMS can index.'}
         </p>
       ) : (
         <ul className="space-y-2">
