@@ -67,8 +67,8 @@ export function CompanySidebar({
         {collapsed && (
           <Link
             href="/dashboard"
-            title="All companies"
-            aria-label="All companies"
+            title="All workspaces"
+            aria-label="All workspaces"
             onClick={closeMobile}
             className="flex justify-center text-zinc-500 hover:text-zinc-200"
           >
