@@ -6,7 +6,7 @@ import {
   Home,
   BookOpen,
   Users,
-  Settings,
+  Plug,
   PanelLeftClose,
   PanelLeft,
   Route,
@@ -79,13 +79,13 @@ export function CompanySidebar({
 
       <nav aria-label="Company navigation" className="flex-1 space-y-0.5 overflow-y-auto px-2 py-4">
         <NavItem href={base} label="Overview" icon={Home} exact collapsed={collapsed} />
-        <NavItem href={`${base}/ramp`} label="First 7 Days" icon={Route} collapsed={collapsed} />
-        <NavItem href={`${base}/playbooks`} label="Playbooks" icon={BookOpen} collapsed={collapsed} />
+        <NavItem href={`${base}/ramp`} label="Ramp" icon={Route} collapsed={collapsed} />
+        <NavItem href={`${base}/playbooks`} label="Legacy playbooks" icon={BookOpen} collapsed={collapsed} />
         {canManage && (
           <NavItem href={`${base}/members`} label="Members" icon={Users} collapsed={collapsed} />
         )}
         {role === 'admin' && (
-          <NavItem href={`${base}/settings`} label="Settings" icon={Settings} collapsed={collapsed} />
+          <NavItem href={`${base}/settings`} label="Integrations" icon={Plug} collapsed={collapsed} />
         )}
       </nav>
     </aside>
