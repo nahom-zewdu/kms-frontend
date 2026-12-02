@@ -34,7 +34,7 @@ export default async function SettingsPage({
       <div className="space-y-4">
         <section className="kms-card p-5 sm:p-6">
           <h2 className="mb-4 text-sm font-medium text-white">Workspace details</h2>
-          <WorkspaceNameForm companyId={companyId} initialName={membership.name} />
+          <WorkspaceNameForm key={companyId} companyId={companyId} initialName={membership.name} />
         </section>
 
         <IntegrationCard
