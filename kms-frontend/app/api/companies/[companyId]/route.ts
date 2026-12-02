@@ -33,6 +33,10 @@ export async function PATCH(
     );
   }
 
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return NextResponse.json({ error: 'Workspace updates are not configured.' }, { status: 503 });
+  }
+
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
     .from('companies')
