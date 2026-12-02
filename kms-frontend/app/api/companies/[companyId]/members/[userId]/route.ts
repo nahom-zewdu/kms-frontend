@@ -24,7 +24,7 @@ async function getTargetMembership(companyId: string, userId: string) {
   const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from('company_members')
-    .select('id, is_owner')
+    .select('id, is_owner, role')
     .eq('company_id', companyId)
     .eq('user_id', userId)
     .maybeSingle();
@@ -66,6 +66,27 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 
   const target = await getTargetMembership(companyId, userId);
   if ('response' in target) return target.response;
+
+  if (target.target.role === 'admin' && role !== 'admin') {
+    const { data: anotherAdmin, error: adminLookupError } = await target.supabase
+      .from('company_members')
+      .select('user_id')
+      .eq('company_id', companyId)
+      .eq('role', 'admin')
+      .neq('user_id', userId)
+      .limit(1)
+      .maybeSingle();
+
+    if (adminLookupError) {
+      return NextResponse.json({ error: 'Unable to verify workspace administrators' }, { status: 500 });
+    }
+    if (!anotherAdmin) {
+      return NextResponse.json(
+        { error: 'At least one workspace admin must remain.' },
+        { status: 409 }
+      );
+    }
+  }
 
   const { data, error } = await target.supabase
     .from('company_members')
