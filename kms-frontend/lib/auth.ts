@@ -23,14 +23,18 @@ export const getUserContext = cache(async function getUserContext() {
   }
 
   // Get profile
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('name, plan')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
+
+  if (profileError) {
+    throw new Error(`Failed to load account profile: ${profileError.message}`);
+  }
 
   // Get all companies the user belongs to
-  const { data: memberships } = await supabase
+  const { data: memberships, error: membershipsError } = await supabase
     .from('company_members')
     .select(`
       role,
@@ -42,6 +46,10 @@ export const getUserContext = cache(async function getUserContext() {
       )
     `)
     .eq('user_id', user.id);
+
+  if (membershipsError) {
+    throw new Error(`Failed to load workspace memberships: ${membershipsError.message}`);
+  }
 
   const companies = (memberships || []).flatMap((membership: {
     role: string;
