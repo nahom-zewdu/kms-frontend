@@ -6,8 +6,8 @@ Next.js app for KMS: auth, multi-workspace onboarding through Ramp, legacy playb
 
 - Email/password auth (Supabase)
 - Multiple companies per user; roles: admin / manager / member
-- **Global** dashboard: overview, workspaces, plan, team access
-- **Company** workspace: overview, Ramp, legacy playbooks, members, integrations
+- **Global** dashboard: overview, workspaces, plan status, personal account settings
+- **Company** workspace: overview, Ramp, legacy playbooks, member access, workspace settings (name + integrations)
 - Slack + GitHub App connection per company
 - Collapsible context-aware sidebars (global vs company)
 
