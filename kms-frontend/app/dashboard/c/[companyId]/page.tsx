@@ -89,8 +89,8 @@ export default async function CompanyOverviewPage({
             >
               <Plug className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
               <div className="min-w-0 flex-1">
-                <div className="font-medium text-zinc-200">Integrations</div>
-                <p className="mt-1 text-sm leading-5 text-zinc-500">Connect GitHub and Slack for engineering context</p>
+                <div className="font-medium text-zinc-200">Workspace settings</div>
+                <p className="mt-1 text-sm leading-5 text-zinc-500">Rename this workspace and manage GitHub and Slack</p>
               </div>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-700 transition group-hover:text-zinc-300" />
             </Link>
