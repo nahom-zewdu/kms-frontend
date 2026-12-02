@@ -85,7 +85,7 @@ export function CompanySidebar({
           <NavItem href={`${base}/members`} label="Members" icon={Users} collapsed={collapsed} />
         )}
         {role === 'admin' && (
-          <NavItem href={`${base}/settings`} label="Integrations" icon={Plug} collapsed={collapsed} />
+          <NavItem href={`${base}/settings`} label="Settings" icon={Plug} collapsed={collapsed} />
         )}
       </nav>
     </aside>
