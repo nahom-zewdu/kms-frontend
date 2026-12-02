@@ -127,7 +127,7 @@ export function GlobalSidebar({
             </div>
           )}
           <NavItem href="/dashboard/subscription" label="Plan" icon={CreditCard} collapsed={collapsed} />
-          <NavItem href="/dashboard/settings" label="Team access" icon={Users} collapsed={collapsed} />
+          <NavItem href="/dashboard/settings" label="Account" icon={Users} collapsed={collapsed} />
         </div>
       </nav>
 
