@@ -14,7 +14,9 @@ export default async function MembersPage({
 
   const membership = user.companies.find((c) => c.id === companyId);
   if (!membership) redirect('/dashboard');
-
+  if (membership.role !== 'admin' && membership.role !== 'manager') {
+    redirect(`/dashboard/c/${companyId}`);
+  }
 
   return (
     <div>
