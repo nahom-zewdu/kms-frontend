@@ -1,4 +1,5 @@
 import { getUserContext } from '@/lib/auth';
+import { redirect } from 'next/navigation';
 import MemberList from './MemberList';
 import { PageHeader } from '@/components/ui/PageHeader';
 
@@ -9,10 +10,10 @@ export default async function MembersPage({
 }) {
   const { companyId } = await params;
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const membership = user.companies.find((c) => c.id === companyId);
-  if (!membership) return null;
+  if (!membership) redirect('/dashboard');
 
 
   return (
