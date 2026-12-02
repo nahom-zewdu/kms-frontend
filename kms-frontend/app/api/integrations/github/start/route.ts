@@ -19,6 +19,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
+  const slug = process.env.GITHUB_APP_SLUG;
+  if (!slug) {
+    return NextResponse.redirect(
+      new URL(`/dashboard/c/${encodeURIComponent(companyId)}/settings?integration_error=github_not_configured`, request.url)
+    );
+  }
+
   const state = encodeGitHubAppState(buildGitHubAppState(companyId, user.id));
   const cookieStore = await cookies();
   cookieStore.set('github_app_state', state, {
@@ -35,11 +42,6 @@ export async function GET(request: Request) {
     path: '/',
     maxAge: 0,
   });
-
-  const slug = process.env.GITHUB_APP_SLUG;
-  if (!slug) {
-    return NextResponse.json({ error: 'GitHub App is not configured' }, { status: 500 });
-  }
 
   const url = `https://github.com/apps/${slug}/installations/new?state=${encodeURIComponent(state)}`;
   return NextResponse.redirect(url);
