@@ -21,8 +21,8 @@ export default async function CompanyOverviewPage({
     <div>
       <PageHeader
         kicker="Company"
-        title={membership.name}
-        description={`Your role: ${membership.role}`}
+        title="Workspace overview"
+        description={`${membership.name} · ${membership.role}`}
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -30,17 +30,17 @@ export default async function CompanyOverviewPage({
           href={`/dashboard/c/${companyId}/ramp`}
           className="kms-card p-5 transition-colors hover:border-zinc-600"
         >
-          <div className="font-medium">First 7 Days</div>
+          <div className="font-medium">Ramp</div>
           <div className="mt-1 text-sm text-zinc-500">
-            Live ramp path from this company&apos;s codebase
+            Guided onboarding from indexed repository evidence
           </div>
         </Link>
         <Link
           href={`/dashboard/c/${companyId}/playbooks`}
           className="kms-card p-5 transition-colors hover:border-zinc-600"
         >
-          <div className="font-medium">Playbooks</div>
-          <div className="mt-1 text-sm text-zinc-500">Onboarding workspaces</div>
+          <div className="font-medium">Legacy playbooks</div>
+          <div className="mt-1 text-sm text-zinc-500">Existing role-based onboarding content</div>
         </Link>
         {canManage && (
           <Link
@@ -57,7 +57,7 @@ export default async function CompanyOverviewPage({
             className="kms-card p-5 transition-colors hover:border-zinc-600"
           >
             <div className="font-medium">Settings</div>
-            <div className="mt-1 text-sm text-zinc-500">Integrations and company</div>
+            <div className="mt-1 text-sm text-zinc-500">Connect GitHub and Slack</div>
           </Link>
         )}
       </div>
