@@ -24,11 +24,29 @@ export async function POST(request: Request) {
   if (!companyId) return NextResponse.json({ error: 'No active company found' }, { status: 403 });
 
   const supabase = await createServerSupabase();
+  const { data: target, error: lookupError } = await supabase
+    .from('company_members')
+    .select('id, is_owner')
+    .eq('user_id', userId)
+    .eq('company_id', companyId)
+    .maybeSingle();
+
+  if (lookupError) {
+    return NextResponse.json({ error: 'Unable to verify workspace membership' }, { status: 500 });
+  }
+  if (!target) {
+    return NextResponse.json({ error: 'Workspace membership not found' }, { status: 404 });
+  }
+  if (target.is_owner) {
+    return NextResponse.json({ error: 'Workspace owners cannot be reassigned' }, { status: 403 });
+  }
+
   const { data, error } = await supabase
     .from('company_members')
     .update({ role })
-    .eq('user_id', userId)
+    .eq('id', target.id)
     .eq('company_id', companyId)
+    .eq('user_id', userId)
     .select('id')
     .maybeSingle();
 
@@ -36,7 +54,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unable to update membership role' }, { status: 500 });
   }
   if (!data) {
-    return NextResponse.json({ error: 'Membership not found or role change forbidden' }, { status: 404 });
+    return NextResponse.json({ error: 'Membership role was not updated' }, { status: 409 });
   }
 
   return NextResponse.json({ ok: true });
