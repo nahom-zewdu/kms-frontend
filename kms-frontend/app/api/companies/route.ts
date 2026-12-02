@@ -10,11 +10,26 @@ export async function POST(request: Request) {
   const user = await getUserContext();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const { name } = await request.json();
-  if (!name?.trim()) return NextResponse.json({ error: 'Name is required' }, { status: 400 });
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'A valid JSON body is required' }, { status: 400 });
+  }
+
+  const name =
+    typeof body === 'object' && body !== null && 'name' in body
+      ? (body as { name?: unknown }).name
+      : undefined;
+  if (typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 80) {
+    return NextResponse.json(
+      { error: 'Workspace name must be between 2 and 80 characters.' },
+      { status: 400 }
+    );
+  }
 
   const supabase = await createServerSupabase();
-  const companyId = `comp_${Date.now()}`;
+  const companyId = `comp_${crypto.randomUUID()}`;
 
   const { data: createdCompanyId, error } = await supabase.rpc('create_company_with_owner', {
     p_company_id: companyId,
@@ -22,7 +37,8 @@ export async function POST(request: Request) {
   });
 
   if (error || !createdCompanyId) {
-    return NextResponse.json({ error: error?.message || 'Company creation failed' }, { status: 500 });
+    console.error('[api/companies:post]', error?.message || 'RPC returned no company id');
+    return NextResponse.json({ error: 'Workspace creation failed. Please try again.' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true, company_id: createdCompanyId });

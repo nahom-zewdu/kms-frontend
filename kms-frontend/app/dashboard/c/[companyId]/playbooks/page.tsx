@@ -1,4 +1,5 @@
 import { getUserContext } from '@/lib/auth';
+import { redirect } from 'next/navigation';
 import { createServerSupabase } from '@/lib/supabase-server';
 import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -11,10 +12,10 @@ export default async function PlaybooksPage({
 }) {
   const { companyId } = await params;
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const membership = user.companies.find((c) => c.id === companyId);
-  if (!membership) return null;
+  if (!membership) redirect('/dashboard');
 
   const supabase = await createServerSupabase();
 

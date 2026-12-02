@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, Users } from 'lucide-react';
+import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, UserRound } from 'lucide-react';
 import { NavItem } from './NavItem';
+import { WorkspaceSwitchLink } from './WorkspaceSwitchLink';
 import { useSidebarCollapsed, useSidebarUi } from './sidebar-state';
 import { usePathname } from 'next/navigation';
 
@@ -77,13 +78,14 @@ export function GlobalSidebar({
               const href = `/dashboard/c/${company.id}`;
               const active = pathname.startsWith(href);
               return (
-                <Link
+                <WorkspaceSwitchLink
                   key={company.id}
+                  companyId={company.id}
                   href={href}
                   title={collapsed ? company.name : undefined}
-                  aria-label={collapsed ? company.name : undefined}
-                  aria-current={active ? 'page' : undefined}
-                  onClick={closeMobile}
+                  ariaLabel={collapsed ? company.name : undefined}
+                  ariaCurrent={active ? 'page' : undefined}
+                  onNavigate={closeMobile}
                   className={[
                     'block truncate border-l-2 text-sm transition-colors',
                     collapsed ? 'border-l-0 px-2 py-2.5 text-center' : 'px-3 py-2',
@@ -100,7 +102,7 @@ export function GlobalSidebar({
                       <div className="text-[11px] capitalize text-zinc-600">{company.role}</div>
                     </>
                   )}
-                </Link>
+                </WorkspaceSwitchLink>
               );
             })}
             <Link
@@ -127,7 +129,7 @@ export function GlobalSidebar({
             </div>
           )}
           <NavItem href="/dashboard/subscription" label="Plan" icon={CreditCard} collapsed={collapsed} />
-          <NavItem href="/dashboard/settings" label="Team access" icon={Users} collapsed={collapsed} />
+          <NavItem href="/dashboard/settings" label="Account" icon={UserRound} collapsed={collapsed} />
         </div>
       </nav>
 

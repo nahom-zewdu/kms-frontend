@@ -19,7 +19,7 @@ export async function GET(
 
   const supabase = await createServerSupabase();
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('company_members')
     .select(`
       id,
@@ -32,6 +32,10 @@ export async function GET(
       )
     `)
     .eq('company_id', companyId);
+
+  if (error) {
+    return NextResponse.json({ error: 'Unable to load workspace members' }, { status: 500 });
+  }
 
   const members = (data || []).map((member) => {
     const profile = Array.isArray(member.profiles)

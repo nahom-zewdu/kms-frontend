@@ -19,14 +19,17 @@ function logAuthError(context: string, error: unknown) {
 }
 
 function validateSignupInput(email: string, password: string, name: string) {
-  if (!emailRegex.test(email)) {
+  if (email.length > 254 || !emailRegex.test(email)) {
     return 'Enter a valid email address.';
+  }
+  if (password.length > 128) {
+    return 'Password must be 128 characters or fewer.';
   }
   if (!passwordRegex.test(password)) {
     return 'Password must be at least 8 characters and include at least one number.';
   }
-  if (name.trim().length < 2) {
-    return 'Name must include at least two characters.';
+  if (name.trim().length < 2 || name.trim().length > 80) {
+    return 'Name must be between 2 and 80 characters.';
   }
   return null;
 }
@@ -67,10 +70,21 @@ async function createUser(email: string, password: string, name: string) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const email = body?.email?.toString().trim();
-  const password = body?.password?.toString();
-  const name = body?.name?.toString().trim();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'A valid JSON body is required.' }, 400);
+  }
+
+  if (!body || typeof body !== 'object') {
+    return jsonResponse({ ok: false, error: 'Name, email, and password are required.' }, 400);
+  }
+
+  const values = body as { email?: unknown; password?: unknown; name?: unknown };
+  const email = typeof values.email === 'string' ? values.email.trim() : '';
+  const password = typeof values.password === 'string' ? values.password : '';
+  const name = typeof values.name === 'string' ? values.name.trim() : '';
 
   if (!email || !password || !name) {
     return jsonResponse({ ok: false, error: 'Name, email, and password are required.' }, 400);

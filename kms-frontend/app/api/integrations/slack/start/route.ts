@@ -25,7 +25,9 @@ export async function GET(request: Request) {
   const clientId = process.env.SLACK_CLIENT_ID;
   const redirectUri = process.env.SLACK_REDIRECT_URI;
   if (!clientId || !redirectUri) {
-    return NextResponse.json({ error: 'Slack OAuth is not configured.' }, { status: 503 });
+    return NextResponse.redirect(
+      new URL(`/dashboard/c/${encodeURIComponent(companyId)}/settings?integration_error=slack_not_configured`, request.url)
+    );
   }
 
   const codeVerifier = base64url(crypto.randomBytes(32));

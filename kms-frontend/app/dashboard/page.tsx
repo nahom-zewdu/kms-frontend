@@ -1,12 +1,14 @@
 import { getUserContext } from '@/lib/auth';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { ArrowUpRight, Building2, Plus } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { WorkspaceSwitchLink } from '@/components/layout/WorkspaceSwitchLink';
 
 export default async function DashboardPage() {
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   return (
     <div className="min-w-0">
@@ -44,8 +46,9 @@ export default async function DashboardPage() {
           </div>
           <div className="grid min-w-0 gap-3 sm:grid-cols-2">
             {user.companies.map((company) => (
-              <Link
+              <WorkspaceSwitchLink
                 key={company.id}
+                companyId={company.id}
                 href={`/dashboard/c/${company.id}`}
                 className="group kms-card flex min-w-0 items-start gap-4 p-5 transition hover:border-zinc-700 hover:bg-zinc-900/40"
               >
@@ -64,7 +67,7 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-700 transition group-hover:text-zinc-300" />
-              </Link>
+              </WorkspaceSwitchLink>
             ))}
           </div>
         </section>

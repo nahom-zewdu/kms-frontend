@@ -119,14 +119,8 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
       );
       return;
     }
-    const slug = process.env.NEXT_PUBLIC_GITHUB_APP_SLUG;
-    if (slug) {
-      window.open(
-        `https://github.com/apps/${slug}/installations/new`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    }
+
+    window.location.href = `/api/integrations/github/start?companyId=${encodeURIComponent(companyId)}`;
   };
 
   async function queueIndex(repo: Repo) {
@@ -208,14 +202,15 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
           onClick={openGitHubConfig}
           className="kms-btn-secondary min-h-10 whitespace-nowrap"
         >
-          Configure on GitHub
+          {installationId ? 'Configure on GitHub' : 'Install GitHub App'}
         </button>
       </div>
 
       {repos.length === 0 ? (
         <p className="text-sm text-zinc-500" role="status">
-          No repositories on this installation. Use &quot;Configure on GitHub&quot; to add
-          repos.
+          {installationId
+            ? 'No repositories are selected. Use Configure on GitHub to add repositories to this installation.'
+            : 'Install the GitHub App to choose which repositories KMS can index.'}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -242,8 +237,10 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
                       {repo.description}
                     </div>
                   )}
-                  {baseline?.baseline_status === 'failed' && baseline.baseline_error && (
-                    <p className="mt-1 text-xs text-red-400" role="alert">{baseline.baseline_error}</p>
+                  {baseline?.baseline_status === 'failed' && (
+                    <p className="mt-1 text-xs text-red-400" role="alert">
+                      Indexing failed. Try re-indexing or check the repository integration.
+                    </p>
                   )}
                   {baseline?.baseline_status === 'ready' && baseline.baseline_completed_at && (
                     <p className="mt-1 text-xs text-zinc-600">

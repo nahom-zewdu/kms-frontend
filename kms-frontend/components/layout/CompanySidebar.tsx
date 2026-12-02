@@ -67,8 +67,8 @@ export function CompanySidebar({
         {collapsed && (
           <Link
             href="/dashboard"
-            title="All companies"
-            aria-label="All companies"
+            title="All workspaces"
+            aria-label="All workspaces"
             onClick={closeMobile}
             className="flex justify-center text-zinc-500 hover:text-zinc-200"
           >
@@ -85,7 +85,7 @@ export function CompanySidebar({
           <NavItem href={`${base}/members`} label="Members" icon={Users} collapsed={collapsed} />
         )}
         {role === 'admin' && (
-          <NavItem href={`${base}/settings`} label="Integrations" icon={Plug} collapsed={collapsed} />
+          <NavItem href={`${base}/settings`} label="Settings" icon={Plug} collapsed={collapsed} />
         )}
       </nav>
     </aside>

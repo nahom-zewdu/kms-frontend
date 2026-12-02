@@ -321,7 +321,7 @@ export function RampWorkspace({
       <div>
         <header className="mb-10 border-b border-zinc-900 pb-8">
           <p className="text-xs text-zinc-600 uppercase tracking-wide mb-2">
-            First 7 Days
+            Ramp
           </p>
           <h1 className="text-4xl font-semibold tracking-tighter">
             {plan.title || `Ramp — ${plan.role}`}
@@ -436,7 +436,7 @@ export function RampWorkspace({
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="shrink-0 text-center">
                         <div className="text-[10px] uppercase tracking-wide text-zinc-600">
-                          Day
+                          Step
                         </div>
                         <div className="text-sm tabular-nums text-zinc-400">
                           {String(s.order).padStart(2, '0')}

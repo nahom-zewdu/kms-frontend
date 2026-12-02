@@ -6,8 +6,8 @@ Next.js app for KMS: auth, multi-workspace onboarding through Ramp, legacy playb
 
 - Email/password auth (Supabase)
 - Multiple companies per user; roles: admin / manager / member
-- **Global** dashboard: overview, workspaces, plan, team access
-- **Company** workspace: overview, Ramp, legacy playbooks, members, integrations
+- **Global** dashboard: overview, workspaces, plan status, personal account settings
+- **Company** workspace: overview, Ramp, legacy playbooks, member access, workspace settings (name + integrations)
 - Slack + GitHub App connection per company
 - Collapsible context-aware sidebars (global vs company)
 
@@ -56,12 +56,20 @@ Use the same public origin for GitHub App **Callback / Setup URL** as `NEXT_PUBL
 |------|--------|
 | `/login`, `/signup` | Public |
 | `/dashboard` | Workspace overview |
-| `/dashboard/subscription` | Plan |
+| `/dashboard/settings` | Personal profile and sign-in security |
+| `POST /api/companies/switch` | Authenticated workspace switch and active-context update |
+| `/dashboard/subscription` | Current plan status (billing disabled) |
 | `/dashboard/c/[companyId]` | Company overview |
 | `/dashboard/c/[companyId]/playbooks` | Legacy playbooks (read-only list) |
-| `/dashboard/c/[companyId]/members` | Members |
-| `/dashboard/c/[companyId]/settings` | Integrations |
+| `/dashboard/c/[companyId]/members` | Member roles and workspace removal (admin); invitation unavailable |
+| `/dashboard/c/[companyId]/settings` | Workspace name and integrations (admin) |
 | `/onboard/[slug]` | Legacy authenticated playbook viewer; uses the active workspace |
+
+## Product boundaries
+
+- Email invitations and invitation acceptance are not implemented; the UI does not report invitations as sent.
+- Self-serve billing, checkout, invoices, and plan changes are not enabled.
+- Workspace rename and personal profile/password updates are available; workspace deletion and owner transfer are intentionally not exposed.
 
 ## Integrations UX
 

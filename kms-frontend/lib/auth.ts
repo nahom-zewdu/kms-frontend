@@ -23,14 +23,18 @@ export const getUserContext = cache(async function getUserContext() {
   }
 
   // Get profile
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('name, plan')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
+
+  if (profileError) {
+    console.error('[auth] profile lookup failed:', profileError.message);
+  }
 
   // Get all companies the user belongs to
-  const { data: memberships } = await supabase
+  const { data: memberships, error: membershipsError } = await supabase
     .from('company_members')
     .select(`
       role,
@@ -42,6 +46,10 @@ export const getUserContext = cache(async function getUserContext() {
       )
     `)
     .eq('user_id', user.id);
+
+  if (membershipsError) {
+    throw new Error(`Failed to load workspace memberships: ${membershipsError.message}`);
+  }
 
   const companies = (memberships || []).flatMap((membership: {
     role: string;
@@ -66,29 +74,12 @@ export const getUserContext = cache(async function getUserContext() {
 
   const activeCompany = companies.find(c => c.id === activeCompanyId) || companies[0] || null;
   const plan = profile?.plan || 'starter';
-  let activePlaybooks = 0;
-
-  if (activeCompany) {
-    const { count, error: playbooksError } = await supabase
-      .from('playbooks')
-      .select('id', { count: 'exact', head: true })
-      .eq('company_id', activeCompany.id)
-      .eq('is_active', true);
-
-    if (playbooksError) {
-      throw new Error(`Failed to load active playbook count: ${playbooksError.message}`);
-    }
-
-    activePlaybooks = count ?? 0;
-  }
 
   return {
     id: user.id,
     email: user.email,
     name: profile?.name || user.email?.split('@')[0] || 'User',
     plan,
-    activePlaybooks,
-    maxPlaybooks: plan === 'pro' ? null : 10,
     companies,
     activeCompany,
     accessToken: session.access_token,

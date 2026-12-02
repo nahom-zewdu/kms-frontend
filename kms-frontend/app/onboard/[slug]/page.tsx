@@ -34,9 +34,35 @@ export default async function PlaybookPage({ params }: Props) {
 
   if (error || !playbook) notFound();
 
-  const playbookContent = typeof playbook.content === 'string'
-    ? JSON.parse(playbook.content)
-    : playbook.content;
+  let playbookContent: unknown = playbook.content;
+  if (typeof playbook.content === 'string') {
+    try {
+      playbookContent = JSON.parse(playbook.content);
+    } catch (parseError) {
+      console.error('[legacy playbook] invalid stored content', parseError);
+      notFound();
+    }
+  }
 
-  return <PlaybookViewer playbook={playbookContent} role={roleKey} />;
+  if (
+    !playbookContent ||
+    typeof playbookContent !== 'object' ||
+    !('title' in playbookContent) ||
+    typeof playbookContent.title !== 'string' ||
+    !('welcome_message' in playbookContent) ||
+    typeof playbookContent.welcome_message !== 'string' ||
+    !('sections' in playbookContent) ||
+    !Array.isArray(playbookContent.sections) ||
+    playbookContent.sections.some(
+      (section) =>
+        !section ||
+        typeof section !== 'object' ||
+        !('title' in section) ||
+        typeof section.title !== 'string'
+    )
+  ) {
+    notFound();
+  }
+
+  return <PlaybookViewer playbook={playbookContent as { title: string; welcome_message: string; sections: { title: string; content: unknown }[] }} role={roleKey} companyId={companyId} />;
 }

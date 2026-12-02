@@ -1,5 +1,5 @@
 // app/dashboard/c/[companyId]/ramp/page.tsx
-// This page displays the first 7 days ramp plan for a specific company in the KMS application.
+// This page displays codebase-grounded Ramp plans for a specific workspace.
 // It allows the user to select a role and optionally enter a new hire's name to generate a ramp plan.
 // The page fetches the user context and checks if the user has access to the specified company.
 // If the user is not logged in or does not have access, they are redirected to the login page or dashboard, respectively.
@@ -49,7 +49,7 @@ export default async function RampIndexPage({
   return (
     <div className="min-w-0 max-w-5xl">
       <PageHeader
-        kicker="Company"
+        kicker="Workspace"
         title="Ramp"
         description="Help a new engineer understand this codebase, follow key implementation paths, and find a safe place to start."
       />
@@ -72,7 +72,7 @@ export default async function RampIndexPage({
                   className="kms-card block h-full min-w-0 p-4 transition-colors hover:border-zinc-700 hover:bg-zinc-900/40 sm:p-5"
                 >
                   <div className="break-words font-medium tracking-tight">
-                    First 7 Days — {plan.role}
+                    Ramp — {plan.role}
                   </div>
                   {plan.employee_name ? (
                     <div className="mt-1 break-words text-sm text-zinc-400">

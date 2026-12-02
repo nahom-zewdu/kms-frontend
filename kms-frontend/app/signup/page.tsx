@@ -81,6 +81,7 @@ export default function SignupPage() {
         <input
           id="name"
           type="text"
+          maxLength={80}
           autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -94,6 +95,7 @@ export default function SignupPage() {
         <input
           id="email"
           type="email"
+          maxLength={254}
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -107,6 +109,7 @@ export default function SignupPage() {
         <input
           id="password"
           type="password"
+          maxLength={128}
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
