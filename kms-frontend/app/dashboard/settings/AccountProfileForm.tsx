@@ -7,6 +7,7 @@ import type { FormEvent } from 'react';
 export default function AccountProfileForm({ initialName }: { initialName: string }) {
   const router = useRouter();
   const [name, setName] = useState(initialName);
+  const [savedName, setSavedName] = useState(initialName);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -32,7 +33,9 @@ export default function AccountProfileForm({ initialName }: { initialName: strin
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'Unable to update profile.');
 
-      setName(payload.name || trimmedName);
+      const updatedName = payload.name || trimmedName;
+      setName(updatedName);
+      setSavedName(updatedName);
       setSuccess('Profile updated.');
       router.refresh();
     } catch (requestError) {
@@ -60,7 +63,7 @@ export default function AccountProfileForm({ initialName }: { initialName: strin
       </div>
       {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
       {success && <p className="text-sm text-emerald-400" role="status">{success}</p>}
-      <button type="submit" disabled={pending || name.trim() === initialName} className="kms-btn-primary">
+      <button type="submit" disabled={pending || name.trim() === savedName} className="kms-btn-primary">
         {pending ? 'Saving…' : 'Save profile'}
       </button>
     </form>
