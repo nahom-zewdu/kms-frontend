@@ -56,11 +56,11 @@ Use the same public origin for GitHub App **Callback / Setup URL** as `NEXT_PUBL
 |------|--------|
 | `/login`, `/signup` | Public |
 | `/dashboard` | Workspace overview |
-| `/dashboard/subscription` | Plan |
+| `/dashboard/subscription` | Current plan status (billing disabled) |
 | `/dashboard/c/[companyId]` | Company overview |
 | `/dashboard/c/[companyId]/playbooks` | Legacy playbooks (read-only list) |
-| `/dashboard/c/[companyId]/members` | Members |
-| `/dashboard/c/[companyId]/settings` | Integrations |
+| `/dashboard/c/[companyId]/members` | Member roles and workspace removal (admin); invitation unavailable |
+| `/dashboard/c/[companyId]/settings` | Workspace name and integrations (admin) |
 | `/onboard/[slug]` | Legacy authenticated playbook viewer; uses the active workspace |
 
 ## Integrations UX
