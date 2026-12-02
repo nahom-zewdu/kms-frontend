@@ -31,7 +31,7 @@ export default async function RampRolePage({
 
   const backAction = (
     <Link href={`/dashboard/c/${companyId}/ramp`} className="kms-btn-secondary">
-      Back to First 7 Days
+      Back to Ramp
     </Link>
   );
 
@@ -54,7 +54,7 @@ export default async function RampRolePage({
     return (
       <PageHeader
         title={`No ramp for ${role}`}
-        description="Generate one from the First 7 Days page."
+        description="Generate one from the Ramp overview."
         actions={backAction}
       />
     );
