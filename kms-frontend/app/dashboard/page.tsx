@@ -1,5 +1,6 @@
 import { getUserContext } from '@/lib/auth';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { ArrowUpRight, Building2, Plus } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -7,7 +8,7 @@ import { WorkspaceSwitchLink } from '@/components/layout/WorkspaceSwitchLink';
 
 export default async function DashboardPage() {
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   return (
     <div className="min-w-0">
