@@ -72,12 +72,12 @@ export async function POST(request: Request) {
     return jsonResponse({ ok: false, error: 'Email and password are required.' }, 400);
   }
 
-  if (!emailRegex.test(email)) {
+  if (email.length > 254 || !emailRegex.test(email)) {
     return jsonResponse({ ok: false, error: 'Enter a valid email address.' }, 400);
   }
 
-  if (password.length < passwordMinLength) {
-    return jsonResponse({ ok: false, error: 'Password must be at least 8 characters.' }, 400);
+  if (password.length < passwordMinLength || password.length > 128) {
+    return jsonResponse({ ok: false, error: 'Password must be between 8 and 128 characters.' }, 400);
   }
 
   const supabase = await createServerSupabase();
