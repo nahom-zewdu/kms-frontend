@@ -24,8 +24,8 @@ export default async function SettingsPage({
   return (
     <div>
       <PageHeader
-        title="Settings"
-        description={`Manage integrations for ${membership.name}.`}
+        title="Integrations"
+        description={`Connect the tools that provide engineering context to ${membership.name}.`}
       />
 
       <div className="space-y-4">
@@ -33,14 +33,14 @@ export default async function SettingsPage({
           companyId={companyId}
           provider="slack"
           title="Slack"
-          description="Connect your Slack workspace to ingest messages and answer questions."
+          description="Connect a Slack workspace to make relevant team discussions available as context."
         />
 
         <IntegrationCard
           companyId={companyId}
           provider="github"
           title="GitHub"
-          description="Connect your GitHub organization to index repositories and track code changes."
+          description="Install the GitHub App and select repositories to index for Ramp."
         />
       </div>
     </div>
