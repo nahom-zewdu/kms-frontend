@@ -74,7 +74,7 @@ export function GlobalSidebar({
           )}
           <div className="space-y-0.5">
             {companies.map((company) => {
-              const href = `/dashboard/c/${company.id}`;
+              const href = `/dashboard/switch/${company.id}`;
               const active = pathname.startsWith(href);
               return (
                 <Link
