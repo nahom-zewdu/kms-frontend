@@ -1,7 +1,7 @@
 import { getUserContext } from '@/lib/auth';
 import { createServerSupabase } from '@/lib/supabase-server';
 import Link from 'next/link';
-import { Plus, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -33,16 +33,8 @@ export default async function PlaybooksPage({
   return (
     <div>
       <PageHeader
-        title="Playbooks"
-        description="Onboarding playbooks for this company."
-        actions={
-          membership.role !== 'member' ? (
-            <Link href={`/dashboard/c/${companyId}/playbooks/new`} className="kms-btn-primary">
-              <Plus className="h-4 w-4" />
-              New playbook
-            </Link>
-          ) : undefined
-        }
+        title="Legacy playbooks"
+        description="Existing role-based onboarding content. Ramp is the recommended way to create codebase-grounded onboarding paths."
       />
 
       {error ? (
@@ -70,8 +62,8 @@ export default async function PlaybooksPage({
       ) : (
         <EmptyState
           icon={BookOpen}
-          title="No playbooks yet"
-          description="Create the first onboarding playbook for this company."
+          title="No legacy playbooks"
+          description="This workspace has no legacy playbooks. Use Ramp to generate onboarding from indexed repository evidence."
         />
       )}
     </div>
