@@ -64,5 +64,5 @@ export default async function PlaybookPage({ params }: Props) {
     notFound();
   }
 
-  return <PlaybookViewer playbook={playbookContent as { title: string; welcome_message: string; sections: { title: string; content: unknown }[] }} role={roleKey} />;
+  return <PlaybookViewer playbook={playbookContent as { title: string; welcome_message: string; sections: { title: string; content: unknown }[] }} role={roleKey} companyId={companyId} />;
 }
