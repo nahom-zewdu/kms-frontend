@@ -321,7 +321,7 @@ export function RampWorkspace({
       <div>
         <header className="mb-10 border-b border-zinc-900 pb-8">
           <p className="text-xs text-zinc-600 uppercase tracking-wide mb-2">
-            First 7 Days
+            Ramp
           </p>
           <h1 className="text-4xl font-semibold tracking-tighter">
             {plan.title || `Ramp — ${plan.role}`}
