@@ -1,4 +1,5 @@
 import { getUserContext } from '@/lib/auth';
+import { redirect } from 'next/navigation';
 import IntegrationCard from './IntegrationCard';
 import WorkspaceNameForm from './WorkspaceNameForm';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -10,14 +11,15 @@ export default async function SettingsPage({
 }) {
   const { companyId } = await params;
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const membership = user.companies.find((c) => c.id === companyId);
-  if (!membership || membership.role !== 'admin') {
+  if (!membership) redirect('/dashboard');
+  if (membership.role !== 'admin') {
     return (
       <PageHeader
         title="Admin access only"
-        description="Only company admins can manage integrations."
+        description="Only workspace admins can manage details and integrations."
       />
     );
   }
