@@ -1,12 +1,12 @@
-'use client';
 export default function UpgradeButton() {
-  const handleUpgrade = () => {
-    alert('In production this would open Stripe Checkout for Pro plan.');
-  };
-
   return (
-    <button type="button" onClick={handleUpgrade} className="kms-btn-primary w-full">
-      Upgrade to Pro
-    </button>
+    <div className="space-y-2">
+      <button type="button" disabled className="kms-btn-secondary w-full">
+        Billing unavailable
+      </button>
+      <p className="text-xs leading-5 text-zinc-600">
+        Self-serve upgrades are not enabled yet. Contact the KMS team for plan access.
+      </p>
+    </div>
   );
 }
