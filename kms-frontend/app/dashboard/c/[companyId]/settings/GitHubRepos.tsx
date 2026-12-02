@@ -237,8 +237,10 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
                       {repo.description}
                     </div>
                   )}
-                  {baseline?.baseline_status === 'failed' && baseline.baseline_error && (
-                    <p className="mt-1 text-xs text-red-400" role="alert">{baseline.baseline_error}</p>
+                  {baseline?.baseline_status === 'failed' && (
+                    <p className="mt-1 text-xs text-red-400" role="alert">
+                      Indexing failed. Try re-indexing or check the repository integration.
+                    </p>
                   )}
                   {baseline?.baseline_status === 'ready' && baseline.baseline_completed_at && (
                     <p className="mt-1 text-xs text-zinc-600">
