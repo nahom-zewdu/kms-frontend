@@ -49,7 +49,7 @@ export default async function AccountSettingsPage() {
               {user.companies.map((company) => (
                 <li key={company.id} className="flex items-center justify-between gap-4 py-3">
                   <Link
-                    href={`/dashboard/c/${company.id}`}
+                    href={`/dashboard/switch/${company.id}`}
                     className="min-w-0 truncate text-sm font-medium text-zinc-200 hover:text-white"
                   >
                     {company.name}
