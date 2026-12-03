@@ -31,6 +31,7 @@ async function getTargetMembership(companyId: string, userId: string) {
 
   if (error) {
     return { response: NextResponse.json({ error: 'Unable to verify membership' }, { status: 500 }) };
+  }
   if (!data) {
     return { response: NextResponse.json({ error: 'Membership not found' }, { status: 404 }) };
   }
