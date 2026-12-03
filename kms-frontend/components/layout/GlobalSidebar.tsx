@@ -5,7 +5,7 @@ import { Home, Plus, CreditCard, LogOut, PanelLeftClose, PanelLeft, UserRound } 
 import { NavItem } from './NavItem';
 import { WorkspaceSwitchLink } from './WorkspaceSwitchLink';
 import { useSidebarCollapsed, useSidebarUi } from './sidebar-state';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 type Company = { id: string; name: string; role: string };
 
@@ -19,14 +19,15 @@ export function GlobalSidebar({
   const { collapsed, toggle } = useSidebarCollapsed();
   const { closeMobile } = useSidebarUi();
   const pathname = usePathname();
+  const router = useRouter();
 
   async function handleLogout() {
     try {
       const res = await fetch('/api/auth/logout', { method: 'POST' });
       const body = await res.json().catch(() => ({}));
-      window.location.href = body.redirect || '/login';
+      router.replace(body.redirect || '/login');
     } catch {
-      window.location.href = '/login';
+      router.replace('/login');
     }
   }
 
