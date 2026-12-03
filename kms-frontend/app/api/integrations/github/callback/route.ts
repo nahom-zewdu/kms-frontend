@@ -55,7 +55,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${appUrl}/dashboard/c/${state.companyId}?error=github_forbidden`);
   }
 
-  if (setupAction && !['install', 'update', 'delete'].includes(setupAction)) {
+  if (setupAction && !['install', 'update'].includes(setupAction)) {
     return NextResponse.redirect(`${appUrl}/dashboard/c/${state.companyId}/settings?error=invalid_setup_action`);
   }
 
