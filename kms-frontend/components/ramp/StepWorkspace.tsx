@@ -230,6 +230,9 @@ function buildStepContext(plan: Plan, step: Step): string {
       order: step.order,
       title: step.title,
       why: step.why || null,
+      learning: step.learning || null,
+      action: step.do || null,
+      verification: step.done_when || null,
       target: {
         type: step.target?.type || null,
         path: step.target?.path || null,
