@@ -299,33 +299,40 @@ export function StepWorkspace({
   const [feedbackSaving, setFeedbackSaving] = useState(false);
   const [feedbackSaved, setFeedbackSaved] = useState(false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const feedbackRequestId = useRef(0);
+  const progressRequestId = useRef(0);
 
   useEffect(() => {
+    const requestId = ++feedbackRequestId.current;
     let active = true;
     setFeedbackLoading(true);
     setFeedbackError(null);
     setFeedbackSaved(false);
+    setFeedbackSaving(false);
     setFeedbackRating(null);
     setFeedbackReason('');
     fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback?companyId=${encodeURIComponent(companyId)}`)
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || 'Could not load feedback.');
-        if (!active || !data.feedback) return;
+        if (!active || requestId !== feedbackRequestId.current || !data.feedback) return;
         setFeedbackRating(data.feedback.rating || null);
         setFeedbackReason(data.feedback.reason || '');
       })
       .catch((err) => {
-        if (active) setFeedbackError(err instanceof Error ? err.message : 'Could not load feedback.');
+        if (active && requestId === feedbackRequestId.current) {
+          setFeedbackError(err instanceof Error ? err.message : 'Could not load feedback.');
+        }
       })
       .finally(() => {
-        if (active) setFeedbackLoading(false);
+        if (active && requestId === feedbackRequestId.current) setFeedbackLoading(false);
       });
     return () => { active = false; };
   }, [companyId, planId, stepId]);
 
   async function saveFeedback() {
     if (!feedbackRating || feedbackSaving) return;
+    const requestId = feedbackRequestId.current;
     setFeedbackSaving(true);
     setFeedbackSaved(false);
     setFeedbackError(null);
@@ -340,11 +347,13 @@ export function StepWorkspace({
       );
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Could not save feedback.');
-      setFeedbackSaved(true);
+      if (requestId === feedbackRequestId.current) setFeedbackSaved(true);
     } catch (err) {
-      setFeedbackError(err instanceof Error ? err.message : 'Could not save feedback.');
+      if (requestId === feedbackRequestId.current) {
+        setFeedbackError(err instanceof Error ? err.message : 'Could not save feedback.');
+      }
     } finally {
-      setFeedbackSaving(false);
+      if (requestId === feedbackRequestId.current) setFeedbackSaving(false);
     }
   }
   const endRef = useRef<HTMLDivElement>(null);
@@ -352,10 +361,15 @@ export function StepWorkspace({
 
   useEffect(() => {
     chatRequestId.current += 1;
+    progressRequestId.current += 1;
+    feedbackRequestId.current += 1;
     setMessages([{ role: 'assistant', content: initialMessage }]);
     setInput('');
     setLoading(false);
     setStatus(initialStatus);
+    setIsUpdating(false);
+    setFeedbackLoading(false);
+    setFeedbackSaving(false);
     setError(null);
   }, [companyId, planId, stepId, initialMessage, initialStatus]);
 
@@ -364,6 +378,7 @@ export function StepWorkspace({
       return;
     }
 
+    const requestId = ++progressRequestId.current;
     const previousStatus = status;
     setError(null);
     setStatus(nextStatus);
@@ -384,10 +399,12 @@ export function StepWorkspace({
         throw new Error(payload?.error || 'Could not update progress');
       }
     } catch (err) {
-      setStatus(previousStatus);
-      setError(err instanceof Error && err.message ? err.message : 'Could not update progress.');
+      if (requestId === progressRequestId.current) {
+        setStatus(previousStatus);
+        setError(err instanceof Error && err.message ? err.message : 'Could not update progress.');
+      }
     } finally {
-      setIsUpdating(false);
+      if (requestId === progressRequestId.current) setIsUpdating(false);
     }
   }
 
