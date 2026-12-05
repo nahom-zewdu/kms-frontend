@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import GitHubRepos from './GitHubRepos';
 
 interface Integration {
@@ -18,7 +17,6 @@ interface Props {
 }
 
 export default function IntegrationCard({ companyId, provider, title, description }: Props) {
-  const router = useRouter();
   const [result, setResult] = useState<{
     companyId: string;
     provider: Props['provider'];
@@ -81,7 +79,9 @@ export default function IntegrationCard({ companyId, provider, title, descriptio
   }, [companyId, provider, retryCount, title]);
 
   const handleConnect = () => {
-    router.push(`/api/integrations/${provider}/start?companyId=${encodeURIComponent(companyId)}`);
+    // OAuth must leave the app and follow the route handler's provider redirect.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(new URL(`/api/integrations/${provider}/start?companyId=${encodeURIComponent(companyId)}`, window.location.origin).toString());
   };
 
   const handleDisconnect = async () => {
