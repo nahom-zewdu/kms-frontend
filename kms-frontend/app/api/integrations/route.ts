@@ -46,6 +46,10 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: 'companyId and provider are required.' }, { status: 400 });
   }
 
+  if (provider !== 'github' && provider !== 'slack') {
+    return NextResponse.json({ error: 'Unsupported integration provider.' }, { status: 400 });
+  }
+
   const membership = user.companies.find((company) => company.id === companyId);
   if (!membership || membership.role !== 'admin') {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
