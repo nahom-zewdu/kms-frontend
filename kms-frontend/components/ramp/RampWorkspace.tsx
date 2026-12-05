@@ -259,6 +259,7 @@ export function RampWorkspace({
 
   useEffect(() => {
     let active = true;
+    setFeedbackSummary(null);
     if (!planId) return;
     fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/feedback-summary?companyId=${encodeURIComponent(companyId)}`)
       .then(async (res) => {
