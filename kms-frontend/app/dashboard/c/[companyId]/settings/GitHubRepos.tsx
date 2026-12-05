@@ -121,7 +121,6 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
     }
 
     // OAuth must leave the app and follow the route handler's provider redirect.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(new URL(`/api/integrations/github/start?companyId=${encodeURIComponent(companyId)}`, window.location.origin).toString());
   };
 
