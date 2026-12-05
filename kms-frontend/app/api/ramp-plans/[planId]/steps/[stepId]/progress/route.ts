@@ -13,9 +13,9 @@ export async function PATCH(
   const body = await request.json().catch(() => ({}));
   const status = body?.status;
 
-  if (status !== 'in_progress' && status !== 'completed') {
+  if (status !== 'not_started' && status !== 'in_progress' && status !== 'completed') {
     return NextResponse.json(
-      { error: 'status must be in_progress or completed' },
+      { error: 'status must be not_started, in_progress, or completed' },
       { status: 400 }
     );
   }
