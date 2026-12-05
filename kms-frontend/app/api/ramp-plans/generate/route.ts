@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   }
 
   const companyId = rawCompanyId.trim();
-  const role = rawRole.trim().toLowerCase().replace(/\\s+/g, '-');
+  const role = rawRole.trim().toLowerCase().replace(/\s+/g, '-');
   const employeeName = rawEmployeeName.trim();
 
   if (!/^[a-z0-9][a-z0-9-]{1,79}$/.test(role)) {
