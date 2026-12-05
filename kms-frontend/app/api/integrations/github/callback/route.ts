@@ -17,7 +17,13 @@ export async function GET(request: Request) {
   const setupAction = searchParams.get('setup_action');
   const stateRaw = searchParams.get('state');
 
-  if (!installationId || !/^[0-9]+$/.test(installationId)) {
+  const parsedInstallationId = Number(installationId);
+  if (
+    !installationId ||
+    !/^[0-9]+$/.test(installationId) ||
+    !Number.isSafeInteger(parsedInstallationId) ||
+    parsedInstallationId <= 0
+  ) {
     return NextResponse.redirect(`${appUrl}/dashboard?error=github_missing_installation`);
   }
 
@@ -59,7 +65,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${appUrl}/dashboard/c/${state.companyId}/settings?error=invalid_setup_action`);
   }
 
-  const installation = await getInstallation(Number(installationId));
+  const installation = await getInstallation(parsedInstallationId);
   if (!installation) {
     return NextResponse.redirect(
       `${appUrl}/dashboard/c/${state.companyId}/settings?error=github_install_fetch`
@@ -68,6 +74,15 @@ export async function GET(request: Request) {
 
   const accountLogin = installation.account?.login;
   const accountType = installation.account?.type;
+  if (
+    typeof accountLogin !== 'string' ||
+    !accountLogin.trim() ||
+    (accountType !== 'User' && accountType !== 'Organization')
+  ) {
+    return NextResponse.redirect(
+      `${appUrl}/dashboard/c/${state.companyId}/settings?error=github_install_invalid`
+    );
+  }
 
   const supabase = createAdminSupabase();
   const { error } = await supabase.from('company_integrations').upsert(
@@ -75,12 +90,12 @@ export async function GET(request: Request) {
       company_id: state.companyId,
       provider: 'github',
       external_id: accountLogin,
-      installation_id: Number(installationId),
+      installation_id: parsedInstallationId,
       account_login: accountLogin,
       account_type: accountType,
       access_token: null,
       metadata: {
-        installation_id: Number(installationId),
+        installation_id: parsedInstallationId,
         account_login: accountLogin,
         account_type: accountType,
         setup_action: setupAction,
