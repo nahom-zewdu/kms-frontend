@@ -324,7 +324,7 @@ export function StepWorkspace({
     setFeedbackError(null);
     try {
       const res = await fetch(
-        `/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback`,
+        `/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback?companyId=${encodeURIComponent(companyId)}`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
