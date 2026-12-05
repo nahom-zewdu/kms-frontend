@@ -806,6 +806,12 @@ export function StepWorkspace({
                 const relatedHref = e.related_source_url || (e.related_file_path
                   ? githubBlobUrl(evidenceRepo, e.related_file_path, evidenceBranch)
                   : null);
+                const sourceLine = typeof e.provenance?.line === 'number' && e.provenance.line > 0
+                  ? e.provenance.line
+                  : undefined;
+                const relatedLine = typeof e.provenance?.call_line === 'number' && e.provenance.call_line > 0
+                  ? e.provenance.call_line
+                  : undefined;
                 return (
                   <li key={e.record_id || `${e.source || 'evidence'}-${i}`} className="border border-zinc-800 bg-zinc-950/40 px-3 py-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -820,6 +826,12 @@ export function StepWorkspace({
                     </div>
                     {e.label && (
                       <p className="mt-1 text-sm text-zinc-200">{e.label}</p>
+                    )}
+                    {e.relation_type && (
+                      <p className="mt-1 text-[10px] uppercase tracking-wide text-zinc-500">
+                        {e.relation_type.replaceAll('_', ' ').toLowerCase()}
+                        {e.kind && ` · ${e.kind} evidence`}
+                      </p>
                     )}
                     {e.detail && (
                       <p className="mt-1 text-xs leading-relaxed text-zinc-500">{e.detail}</p>
@@ -839,7 +851,7 @@ export function StepWorkspace({
                     {sourcePath ? (
                       href ? (
                         <a href={href} target="_blank" rel="noreferrer" className="mt-1 block break-all text-xs font-mono text-zinc-300 underline underline-offset-4 hover:text-white">
-                          {sourcePath}
+                          {sourcePath}{sourceLine ? ` · line ${sourceLine}` : ''}
                         </a>
                       ) : (
                         <p className="mt-1 break-all text-xs font-mono text-zinc-400">{sourcePath}</p>
@@ -867,7 +879,7 @@ export function StepWorkspace({
                         <span className="text-zinc-600">Related: </span>
                         {relatedHref ? (
                           <a href={relatedHref} target="_blank" rel="noreferrer" className="break-all text-zinc-400 underline underline-offset-4 hover:text-white">
-                            {e.related_file_path}
+                            {e.related_file_path}{relatedLine ? ` · line ${relatedLine}` : ''}
                           </a>
                         ) : (
                           <span className="break-all text-zinc-500">{e.related_file_path}</span>
