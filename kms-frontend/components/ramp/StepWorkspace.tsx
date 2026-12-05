@@ -279,6 +279,8 @@ export function StepWorkspace({
   const treeUrl = path ? githubTreeUrl(repo, path) : null;
   const planId = plan.id || plan.plan_id || '';
   const stepId = step.id || String(step.order);
+  const initialStatus = resolveStepStatus(step);
+  const initialMessage = `Questions stay scoped to this step${path ? ` (${path})` : ''}.`;
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -320,7 +322,7 @@ export function StepWorkspace({
         if (active) setFeedbackLoading(false);
       });
     return () => { active = false; };
-  }, [companyId, planId, stepId]);
+  }, [companyId, planId, stepId, initialMessage, initialStatus]);
 
   async function saveFeedback() {
     if (!feedbackRating || feedbackSaving) return;
@@ -350,13 +352,10 @@ export function StepWorkspace({
 
   useEffect(() => {
     chatRequestId.current += 1;
-    setMessages([{
-      role: 'assistant',
-      content: `Questions stay scoped to this step${path ? ` (${path})` : ''}.`,
-    }]);
+    setMessages([{ role: 'assistant', content: initialMessage }]);
     setInput('');
     setLoading(false);
-    setStatus(resolveStepStatus(step));
+    setStatus(initialStatus);
     setError(null);
   }, [companyId, planId, stepId]);
 
