@@ -300,7 +300,7 @@ export function StepWorkspace({
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback`)
+    fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback?companyId=${encodeURIComponent(companyId)}`)
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || 'Could not load feedback.');
@@ -354,7 +354,7 @@ export function StepWorkspace({
 
     try {
       const res = await fetch(
-        `/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/progress`,
+        `/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/progress?companyId=${encodeURIComponent(companyId)}`,
         {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
