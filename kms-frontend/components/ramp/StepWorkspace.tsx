@@ -315,7 +315,7 @@ export function StepWorkspace({
         if (active) setFeedbackLoading(false);
       });
     return () => { active = false; };
-  }, [planId, stepId]);
+  }, [companyId, planId, stepId]);
 
   async function saveFeedback() {
     if (!feedbackRating || feedbackSaving) return;
