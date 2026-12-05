@@ -256,6 +256,17 @@ export function RampWorkspace({
     steps: Record<string, Record<string, number>>;
   } | null>(null);
   const planId = plan.id || plan.plan_id || '';
+  const chatRequestId = useRef(0);
+
+  useEffect(() => {
+    chatRequestId.current += 1;
+    setMessages([{
+      role: 'assistant',
+      content: 'Ask about a step, a path, or who to talk to. Answers stay inside this company.',
+    }]);
+    setInput('');
+    setLoading(false);
+  }, [companyId, planId, roleKey]);
 
   useEffect(() => {
     let active = true;
@@ -276,6 +287,7 @@ export function RampWorkspace({
   async function send(preset?: string) {
     const q = (preset ?? input).trim();
     if (!q || loading) return;
+    const requestId = ++chatRequestId.current;
     if (!preset) setInput('');
     setMessages((m) => [...m, { role: 'user', content: q }]);
     setLoading(true);
@@ -294,6 +306,7 @@ export function RampWorkspace({
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (requestId !== chatRequestId.current) return;
       if (!res.ok) {
         throw new Error(data.answer || data.error || `Knowledge request failed (${res.status}).`);
       }
@@ -307,16 +320,20 @@ export function RampWorkspace({
         },
       ]);
     } catch (error) {
-      setMessages((m) => [
-        ...m,
-        {
-          role: 'assistant',
-          content: error instanceof Error ? error.message : 'Could not reach the knowledge service. Try again.',
-        },
-      ]);
+      if (requestId === chatRequestId.current) {
+        setMessages((m) => [
+          ...m,
+          {
+            role: 'assistant',
+            content: error instanceof Error ? error.message : 'Could not reach the knowledge service. Try again.',
+          },
+        ]);
+      }
     } finally {
-      setLoading(false);
-      setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+      if (requestId === chatRequestId.current) {
+        setLoading(false);
+        setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+      }
     }
   }
 
