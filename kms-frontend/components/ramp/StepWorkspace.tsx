@@ -649,7 +649,6 @@ export function StepWorkspace({
             maxLength={1000}
             value={feedbackReason}
             onChange={(event) => { setFeedbackReason(event.target.value); setFeedbackSaved(false); }}
-            maxLength={1000}
             rows={3}
             placeholder="Share a little context to help us improve this step."
             className="kms-input mt-2 w-full resize-y"
