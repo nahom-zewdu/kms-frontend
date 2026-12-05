@@ -1,31 +1,11 @@
-import { getUserContext } from '@/lib/auth';
+import { getRampRouteContext } from '@/lib/ramp-route-context';
 import { NextResponse } from 'next/server';
 import { fetchRampApi } from '@/lib/ramp-api';
 
 type RouteContext = { params: Promise<{ planId: string; stepId: string }> };
 
-async function getContext() {
-  const user = await getUserContext();
-  if (!user) {
-    return { response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }) };
-  }
-  const companyId = user.activeCompany?.id || user.companies[0]?.id;
-  if (!companyId) {
-    return { response: NextResponse.json({ error: 'No active company found' }, { status: 403 }) };
-  }
-  if (!user.accessToken) {
-    return {
-      response: NextResponse.json(
-        { error: 'A valid Supabase access token is required.' },
-        { status: 401 }
-      ),
-    };
-  }
-  return { user, companyId };
-}
-
-export async function GET(_request: Request, { params }: RouteContext) {
-  const context = await getContext();
+export async function GET(request: Request, { params }: RouteContext) {
+  const context = await getRampRouteContext(request);
   if ('response' in context) return context.response;
 
   const { planId, stepId } = await params;
@@ -38,7 +18,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
 }
 
 export async function PUT(request: Request, { params }: RouteContext) {
-  const context = await getContext();
+  const context = await getRampRouteContext(request);
   if ('response' in context) return context.response;
 
   const body = await request.json().catch(() => ({}));
