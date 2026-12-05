@@ -362,14 +362,11 @@ export function StepWorkspace({
   useEffect(() => {
     chatRequestId.current += 1;
     progressRequestId.current += 1;
-    feedbackRequestId.current += 1;
     setMessages([{ role: 'assistant', content: initialMessage }]);
     setInput('');
     setLoading(false);
     setStatus(initialStatus);
     setIsUpdating(false);
-    setFeedbackLoading(false);
-    setFeedbackSaving(false);
     setError(null);
   }, [companyId, planId, stepId, initialMessage, initialStatus]);
 
