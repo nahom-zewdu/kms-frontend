@@ -300,6 +300,11 @@ export function StepWorkspace({
 
   useEffect(() => {
     let active = true;
+    setFeedbackLoading(true);
+    setFeedbackError(null);
+    setFeedbackSaved(false);
+    setFeedbackRating(null);
+    setFeedbackReason('');
     fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/steps/${encodeURIComponent(stepId)}/feedback?companyId=${encodeURIComponent(companyId)}`)
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
