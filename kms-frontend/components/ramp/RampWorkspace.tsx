@@ -270,7 +270,7 @@ export function RampWorkspace({
         // Feedback analytics are an optional manager view; do not disrupt the engineer workspace.
       });
     return () => { active = false; };
-  }, [planId]);
+  }, [companyId, planId]);
 
   async function send(preset?: string) {
     const q = (preset ?? input).trim();
