@@ -36,7 +36,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
           employee_name: name || undefined,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) {
         throw new Error(data.error || 'Generate failed');
       }
