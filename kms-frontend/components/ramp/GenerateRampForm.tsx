@@ -90,6 +90,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
             id="ramp-employee-name"
             type="text"
             autoComplete="name"
+            maxLength={120}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Asha"
