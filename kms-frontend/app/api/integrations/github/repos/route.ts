@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   if (!membership) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const supabase = createAdminSupabase();
-  const { data: integration } = await supabase
+  const { data: integration, error: integrationError } = await supabase
     .from('company_integrations')
     .select('installation_id, external_id, metadata')
     .eq('company_id', companyId)
@@ -26,14 +26,27 @@ export async function GET(request: Request) {
     .eq('is_active', true)
     .maybeSingle();
 
+  if (integrationError) {
+    console.error('[api/integrations/github/repos]', integrationError.message);
+    return NextResponse.json({ error: 'Could not load the GitHub installation.' }, { status: 500 });
+  }
+
   if (!integration?.installation_id) {
     return NextResponse.json({ error: 'GitHub App not installed', repos: [] }, { status: 400 });
   }
 
-  const repos = await listInstallationRepos(Number(integration.installation_id));
+  try {
+    const repos = await listInstallationRepos(Number(integration.installation_id));
 
-  return NextResponse.json({
-    repos: repos.map((repository) => ({ ...repository, watched: true })), // all installed repos are “watched”
-    installation_id: integration.installation_id,
-  });
+    return NextResponse.json(
+      {
+        repos: repos.map((repository) => ({ ...repository, watched: true })),
+        installation_id: integration.installation_id,
+      },
+      { headers: { 'Cache-Control': 'private, no-store' } }
+    );
+  } catch (error) {
+    console.error('[api/integrations/github/repos:list]', error);
+    return NextResponse.json({ error: 'Could not load repositories from GitHub.' }, { status: 502 });
+  }
 }
