@@ -322,7 +322,7 @@ export function StepWorkspace({
         if (active) setFeedbackLoading(false);
       });
     return () => { active = false; };
-  }, [companyId, planId, stepId, initialMessage, initialStatus]);
+  }, [companyId, planId, stepId]);
 
   async function saveFeedback() {
     if (!feedbackRating || feedbackSaving) return;
@@ -357,7 +357,7 @@ export function StepWorkspace({
     setLoading(false);
     setStatus(initialStatus);
     setError(null);
-  }, [companyId, planId, stepId]);
+  }, [companyId, planId, stepId, initialMessage, initialStatus]);
 
   async function updateStatus(nextStatus: StepStatus) {
     if (isUpdating || !planId) {
