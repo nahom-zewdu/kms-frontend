@@ -22,6 +22,8 @@ type Evidence = {
   related_file_path?: string;
   repository_full_name?: string;
   repository_default_branch?: string;
+  source_url?: string | null;
+  related_source_url?: string | null;
   issue_url?: string;
   issue_number?: number | string;
   acceptance_checks?: string[];
