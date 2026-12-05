@@ -11,7 +11,7 @@
   - `supabase-server.ts` — Supabase SSR client with cookie sync
   - `supabase-admin.ts` — Supabase admin client using service role key
   - `auth.ts` — helper to load authenticated user + profile context
-- `middleware.ts` — protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`
+- `proxy.ts` — protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`
 
 ## Authentication flow
 
@@ -46,7 +46,7 @@
 - Login: `/login` posts to `/api/auth/login`.
 - Logout: `/api/auth/logout` invalidates the session.
 - Server session cookie is managed with `@supabase/ssr` and `cookies()`.
-- `middleware.ts` protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`.
+- `proxy.ts` protects `/dashboard` and redirects authenticated users away from `/login` and `/signup`.
 
 ## Supabase Clients
 - `lib/supabase-server.ts` - creates a server-side Supabase client with cookie sync.
@@ -56,3 +56,12 @@
 - `profiles` table is written during signup with the admin client.
 - `SUPABASE_SERVICE_ROLE_KEY` is required for server-side profile creation when RLS is enabled.
 - Authenticated session retrieval uses server-side Supabase and `supabase.auth.getUser()`.
+
+
+## Tenant security boundary (KRT-00)
+
+- Request-scoped database reads use the cookie-backed SSR client and the authenticated Supabase session.
+- Tenant-owned reads must be constrained to a company present in `getUserContext().companies`; repository/file reads must also be filtered by repository IDs belonging to that company.
+- The admin client bypasses RLS and is used only in server route handlers after explicit membership and role checks.
+- Integration secrets remain server-only. Browser-facing routes return only non-secret integration metadata.
+- See `docs/security.md` for the KRT-00 access model and the remaining public-playbook exposure decision.

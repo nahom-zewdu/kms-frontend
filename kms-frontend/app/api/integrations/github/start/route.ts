@@ -4,8 +4,8 @@
 
 import { getUserContext } from '@/lib/auth';
 import { NextResponse } from 'next/server';
-import crypto from 'crypto';
 import { cookies } from 'next/headers';
+import { buildGitHubAppState, encodeGitHubAppState } from '@/lib/github-app-state';
 
 export async function GET(request: Request) {
   const user = await getUserContext();
@@ -19,25 +19,30 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  const state = Buffer.from(
-    JSON.stringify({
-      companyId,
-      userId: user.id,
-      nonce: crypto.randomBytes(8).toString('hex'),
-    })
-  ).toString('base64url');
+  const slug = process.env.GITHUB_APP_SLUG;
+  if (!slug) {
+    return NextResponse.redirect(
+      new URL(`/dashboard/c/${encodeURIComponent(companyId)}/settings?integration_error=github_not_configured`, request.url)
+    );
+  }
 
+  const state = encodeGitHubAppState(buildGitHubAppState(companyId, user.id));
   const cookieStore = await cookies();
   cookieStore.set('github_app_state', state, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: 600,
   });
+  cookieStore.set('github_app_state_used', '', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 0,
+  });
 
-  const slug = process.env.GITHUB_APP_SLUG!;
-  // state is passed through; GitHub also supports redirect_uri on some flows
-  const url = `https://github.com/apps/${slug}/installations/new?state=${state}`;
-
+  const url = `https://github.com/apps/${slug}/installations/new?state=${encodeURIComponent(state)}`;
   return NextResponse.redirect(url);
 }

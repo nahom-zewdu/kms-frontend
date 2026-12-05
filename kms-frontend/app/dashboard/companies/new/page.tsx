@@ -1,10 +1,8 @@
-// app/dashboard/company/new/page.tsx
-// It provides a form for the user to enter the company name and create it.
-// Upon successful creation, it switches the active company to the newly created one and redirects the user to the company's dashboard.
-
 'use client';
-import { useState } from 'react';
+
+import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export default function NewCompanyPage() {
   const router = useRouter();
@@ -12,55 +10,83 @@ export default function NewCompanyPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleCreate = async () => {
-    if (!name.trim()) return;
-    setLoading(true);
-    setError('');
-
-    const res = await fetch('/api/companies', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name.trim() }),
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      setError(data.error || 'Failed to create company');
-      setLoading(false);
+  const handleCreate = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedName = name.trim();
+    if (trimmedName.length < 2 || trimmedName.length > 80) {
+      setError('Workspace name must be between 2 and 80 characters.');
       return;
     }
 
-    // Switch to the new company
-    await fetch('/api/companies/switch', {
-      method: 'POST',
-      body: JSON.stringify({ companyId: data.company_id }),
-    });
+    setLoading(true);
+    setError('');
 
-    router.push(`/dashboard/c/${data.company_id}`);
+    try {
+      const response = await fetch('/api/companies', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: trimmedName }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || typeof data.company_id !== 'string') {
+        throw new Error(data.error || 'Workspace could not be created.');
+      }
+
+      const switchResponse = await fetch('/api/companies/switch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyId: data.company_id }),
+      });
+
+      if (!switchResponse.ok) {
+        setError('Workspace was created, but switching failed. You can open it from your workspace list.');
+        router.push('/dashboard');
+        return;
+      }
+
+      router.push(`/dashboard/c/${data.company_id}`);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Workspace could not be created.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20">
-      <h1 className="text-4xl font-semibold tracking-tighter mb-8">Create Company</h1>
-      
-      {error && <p className="text-red-400 mb-4 text-sm">{error}</p>}
-
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Company name"
-        className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-5 py-4 text-lg outline-none focus:border-white mb-6"
+    <div className="mx-auto max-w-md">
+      <PageHeader
+        title="Create workspace"
+        description="A workspace connects your team, repository, and Ramp onboarding."
       />
 
-      <button
-        onClick={handleCreate}
-        disabled={loading || !name.trim()}
-        className="w-full bg-white text-black py-4 rounded-2xl font-medium hover:bg-zinc-200 disabled:opacity-50 transition"
-      >
-        {loading ? 'Creating...' : 'Create Company'}
-      </button>
+      <form onSubmit={handleCreate} className="space-y-4">
+        {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+
+        <div>
+          <label className="kms-label" htmlFor="workspace-name">Workspace name</label>
+          <input
+            id="workspace-name"
+            type="text"
+            minLength={2}
+            maxLength={80}
+            autoComplete="organization"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Acme Engineering"
+            className="kms-input"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading || name.trim().length < 2 || name.trim().length > 80}
+          className="kms-btn-primary w-full"
+        >
+          {loading ? 'Creating workspace…' : 'Create workspace'}
+        </button>
+      </form>
     </div>
   );
 }

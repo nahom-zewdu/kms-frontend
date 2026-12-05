@@ -1,0 +1,76 @@
+// This page displays the ramp plan for a specific role within a company in the KMS application.
+// It fetches the user context and checks if the user has access to the specified company.
+// If the user is not logged in or does not have access, it redirects to the appropriate page.
+
+import { getUserContext } from '@/lib/auth';
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { RampWorkspace } from '@/components/ramp/RampWorkspace';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { fetchRampApi } from '@/lib/ramp-api';
+
+export default async function RampRolePage({
+  params,
+}: {
+  params: Promise<{ companyId: string; role: string }>;
+}) {
+  const { companyId, role: roleParam } = await params;
+  const role = decodeURIComponent(roleParam).toLowerCase();
+
+  const user = await getUserContext();
+  if (!user) redirect('/login');
+  if (!user.companies.some((c) => c.id === companyId)) redirect('/dashboard');
+
+  const query = new URLSearchParams({ company_id: companyId, role });
+  const res = await fetchRampApi(`?${query}`, {
+    accessToken: user.accessToken,
+    companyId,
+  });
+  const data = await res.json().catch(() => null);
+  const plan = data?.plan || data;
+
+  const backAction = (
+    <Link href={`/dashboard/c/${companyId}/ramp`} className="kms-btn-secondary">
+      Back to Ramp
+    </Link>
+  );
+
+  if (!res.ok) {
+    console.error('[ramp] plan request failed', { status: res.status });
+    const description =
+      res.status === 401
+        ? 'The Ramp service rejected the Supabase access token (401). Refresh the page and sign in again.'
+        : res.status === 403
+          ? 'The Ramp service denied access to this company (403). Verify your company membership.'
+          : 'The ramp service did not return this path. Try again or return to the ramp list.';
+    return (
+      <div>
+        <PageHeader title="Could not load ramp" description={description} actions={backAction} />
+      </div>
+    );
+  }
+
+  if (!plan || (!plan.steps && !plan.title)) {
+    return (
+      <PageHeader
+        title={`No ramp for ${role}`}
+        description="Generate one from the Ramp overview."
+        actions={backAction}
+      />
+    );
+  }
+
+  return (
+    <div>
+      <div className="mb-6">
+        <Link
+          href={`/dashboard/c/${companyId}/ramp`}
+          className="inline-flex min-h-10 items-center text-xs text-zinc-500 hover:text-zinc-300"
+        >
+          ← All ramps
+        </Link>
+      </div>
+      <RampWorkspace plan={plan} companyId={companyId} role={role} />
+    </div>
+  );
+}

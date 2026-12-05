@@ -45,7 +45,6 @@ async function ensureProfileIfMissing(userId: string, email: string) {
   const { error: upsertError } = await adminSupabase.from('profiles').upsert({
     id: userId,
     name: profileName,
-    company_id: 'default',
   });
 
   if (upsertError) {
@@ -54,20 +53,31 @@ async function ensureProfileIfMissing(userId: string, email: string) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const email = body?.email?.toString().trim();
-  const password = body?.password?.toString();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'A valid JSON body is required.' }, 400);
+  }
+
+  if (!body || typeof body !== 'object') {
+    return jsonResponse({ ok: false, error: 'Email and password are required.' }, 400);
+  }
+
+  const values = body as { email?: unknown; password?: unknown };
+  const email = typeof values.email === 'string' ? values.email.trim() : '';
+  const password = typeof values.password === 'string' ? values.password : '';
 
   if (!email || !password) {
     return jsonResponse({ ok: false, error: 'Email and password are required.' }, 400);
   }
 
-  if (!emailRegex.test(email)) {
+  if (email.length > 254 || !emailRegex.test(email)) {
     return jsonResponse({ ok: false, error: 'Enter a valid email address.' }, 400);
   }
 
-  if (password.length < passwordMinLength) {
-    return jsonResponse({ ok: false, error: 'Password must be at least 8 characters.' }, 400);
+  if (password.length < passwordMinLength || password.length > 128) {
+    return jsonResponse({ ok: false, error: 'Password must be between 8 and 128 characters.' }, 400);
   }
 
   const supabase = await createServerSupabase();
@@ -82,16 +92,6 @@ export async function POST(request: Request) {
 
   if (!data?.user || !data.session) {
     return jsonResponse({ ok: false, error: 'Login failed. Please check your credentials and try again.' }, 400);
-  }
-
-  const { error: setErr } = await supabase.auth.setSession({
-    access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token,
-  });
-
-  if (setErr) {
-    logAuthError('set-session', setErr);
-    return jsonResponse({ ok: false, error: 'Unable to establish a session. Please try again.' }, 500);
   }
 
   await ensureProfileIfMissing(data.user.id, email);

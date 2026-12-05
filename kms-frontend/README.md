@@ -11,7 +11,7 @@ It implements:
 - Server-side session handling with `@supabase/ssr` and Next.js App Router.
 - Protected dashboard routes under `/dashboard`.
 - User profile creation during signup for RLS-protected data.
-- Middleware redirect rules for auth and protected pages.
+- Proxy redirect rules for auth and protected pages.
 
 ## Project structure
 
@@ -24,18 +24,18 @@ It implements:
   - `supabase-server.ts` — server-side Supabase client with cookie sync
   - `supabase-admin.ts` — admin Supabase client using service-role key
   - `auth.ts` — authenticated user/profile helper
-- `middleware.ts` — route protection and auth redirects
+- `proxy.ts` — route protection and auth redirects
 - `docs/` — project and auth documentation
 
 ## Getting started
 
-Create `.env.local` with the required Supabase keys:
+Copy the environment template and fill in the values for the services you use:
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
-SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+```bash
+cp .env.example .env.local
 ```
+
+See `.env.example` for the full list of frontend, integration, and backend service variables.
 
 Install dependencies:
 
@@ -70,4 +70,4 @@ See the `docs/` directory for structured documentation:
 
 - The app uses Next.js App Router with React 19.
 - Supabase admin operations are separated from public SSR requests.
-- Middleware secures dashboard pages and prevents logged-in users from seeing auth forms.
+- Proxy secures dashboard pages and prevents logged-in users from seeing auth forms.

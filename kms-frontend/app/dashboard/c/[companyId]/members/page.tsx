@@ -1,11 +1,7 @@
-// app/dashboard/c/[companyId]/members/page.tsx
-// This page displays the members of a specific company in the KMS application.
-// It fetches the user context to determine if the user has access to the company and whether they have admin privileges.
-
 import { getUserContext } from '@/lib/auth';
-import { createServerSupabase } from '@/lib/supabase-server';
-import InviteForm from './InviteForm';
+import { redirect } from 'next/navigation';
 import MemberList from './MemberList';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export default async function MembersPage({
   params,
@@ -14,27 +10,41 @@ export default async function MembersPage({
 }) {
   const { companyId } = await params;
   const user = await getUserContext();
-  if (!user) return null;
+  if (!user) redirect('/login');
 
-  const membership = user.companies.find(c => c.id === companyId);
-  if (!membership) return null;
-
-  const isAdmin = membership.role === 'admin';
+  const membership = user.companies.find((c) => c.id === companyId);
+  if (!membership) redirect('/dashboard');
+  if (membership.role !== 'admin' && membership.role !== 'manager') {
+    redirect(`/dashboard/c/${companyId}`);
+  }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-5xl font-semibold tracking-tighter mb-12">Members</h1>
+    <div>
+      <PageHeader
+        title="Members"
+        description={membership.role === 'admin'
+          ? 'Manage access to this workspace. Changes do not affect other workspaces.'
+          : 'View workspace members. Only admins can change roles or remove access.'}
+/>
 
-      {isAdmin && (
-        <div className="bg-zinc-900 rounded-3xl p-10 mb-12">
-          <h2 className="text-2xl font-medium mb-6">Invite Member</h2>
-          <InviteForm companyId={companyId} />
-        </div>
-      )}
+      <div className="space-y-6">
+        {membership.role === 'admin' && (
+          <section className="border border-zinc-800 bg-zinc-950/60 p-4">
+            <h2 className="text-sm font-medium text-zinc-200">Invitations</h2>
+            <p className="mt-1 text-sm leading-5 text-zinc-500">
+              Email invitations are not available yet. Add-member actions are hidden until a secure invitation flow is connected.
+            </p>
+          </section>
+        )}
 
-      <div className="bg-zinc-900 rounded-3xl p-10">
-        <h2 className="text-2xl font-medium mb-6">Team</h2>
-        <MemberList companyId={companyId} isAdmin={isAdmin} />
+        <section className="kms-card p-5 sm:p-6">
+          <h2 className="mb-4 text-sm font-medium text-white">Workspace members</h2>
+          <MemberList
+            companyId={companyId}
+            currentUserId={user.id}
+            canManage={membership.role === 'admin'}
+          />
+        </section>
       </div>
     </div>
   );
