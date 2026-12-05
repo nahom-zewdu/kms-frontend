@@ -346,6 +346,19 @@ export function StepWorkspace({
     }
   }
   const endRef = useRef<HTMLDivElement>(null);
+  const chatRequestId = useRef(0);
+
+  useEffect(() => {
+    chatRequestId.current += 1;
+    setMessages([{
+      role: 'assistant',
+      content: `Questions stay scoped to this step${path ? ` (${path})` : ''}.`,
+    }]);
+    setInput('');
+    setLoading(false);
+    setStatus(resolveStepStatus(step));
+    setError(null);
+  }, [companyId, planId, stepId]);
 
   async function updateStatus(nextStatus: StepStatus) {
     if (isUpdating || !planId) {
@@ -382,6 +395,7 @@ export function StepWorkspace({
   async function send(preset?: string) {
     const q = (preset ?? input).trim();
     if (!q || loading) return;
+    const requestId = ++chatRequestId.current;
     if (!preset) setInput('');
     setMessages((m) => [...m, { role: 'user', content: q }]);
     setLoading(true);
@@ -400,6 +414,7 @@ export function StepWorkspace({
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (requestId !== chatRequestId.current) return;
       if (!res.ok) {
         throw new Error(data.answer || data.error || `Knowledge request failed (${res.status}).`);
       }
@@ -420,16 +435,20 @@ export function StepWorkspace({
         },
       ]);
     } catch (error) {
-      setMessages((m) => [
-        ...m,
-        {
-          role: 'assistant',
-          content: error instanceof Error ? error.message : 'Could not reach the knowledge service.',
-        },
-      ]);
+      if (requestId === chatRequestId.current) {
+        setMessages((m) => [
+          ...m,
+          {
+            role: 'assistant',
+            content: error instanceof Error ? error.message : 'Could not reach the knowledge service.',
+          },
+        ]);
+      }
     } finally {
-      setLoading(false);
-      setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+      if (requestId === chatRequestId.current) {
+        setLoading(false);
+        setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+      }
     }
   }
 
