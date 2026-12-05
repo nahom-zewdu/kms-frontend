@@ -25,6 +25,8 @@ type Evidence = {
   issue_url?: string;
   issue_number?: number | string;
   acceptance_checks?: string[];
+  contributor_name?: string;
+  commit_url?: string;
 };
 
 type ImplementationBoundary = {
@@ -580,7 +582,9 @@ export function StepWorkspace({
               <span className="font-medium">{step.owners.join(', ')}</span>
             </p>
           ) : (
-            <p className="text-sm text-zinc-600">No owner signal for this path yet.</p>
+            <p className="text-sm text-zinc-600">
+              No confirmed owner for this path yet. Historical contributors, when available, appear in supporting evidence below.
+            </p>
           )}
         </section>
 
@@ -748,6 +752,14 @@ export function StepWorkspace({
                     </div>
                     {e.label && (
                       <p className="mt-1 text-sm text-zinc-200">{e.label}</p>
+                    )}
+                    {e.detail && (
+                      <p className="mt-1 text-xs leading-relaxed text-zinc-500">{e.detail}</p>
+                    )}
+                    {e.commit_url && (
+                      <a href={e.commit_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-zinc-300 underline underline-offset-4 hover:text-white">
+                        Open GitHub commit diff
+                      </a>
                     )}
                     {e.source === 'github_issue' && (
                       <p className={`mt-1 text-[11px] leading-relaxed ${e.live_status === 'verified' ? 'text-emerald-400' : 'text-amber-400'}`}>
