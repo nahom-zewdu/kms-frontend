@@ -90,6 +90,18 @@ type Step = {
   evidence?: Evidence[];
   implementation_boundary?: ImplementationBoundary | null;
   implementation_branches?: ImplementationBranch[];
+  learning?: {
+    outcome?: string;
+    why_now?: string;
+    context?: string;
+    help?: { status?: string; message?: string };
+    next_transition?: {
+      kind?: string;
+      title?: string;
+      outcome?: string;
+      message?: string;
+    } | null;
+  };
 };
 
 type Plan = {
@@ -490,6 +502,39 @@ export function StepWorkspace({
             </p>
           )}
         </header>
+
+        {step.learning && (
+          <section aria-label="Learning context" className="mb-10 border border-zinc-800 bg-zinc-950/50 p-5">
+            {step.learning.why_now && (
+              <div>
+                <h2 className="text-sm font-medium text-zinc-100">Why this matters now</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">{step.learning.why_now}</p>
+              </div>
+            )}
+            {step.learning.context && (
+              <div className={step.learning.why_now ? "mt-5 border-t border-zinc-800 pt-5" : ""}>
+                <h2 className="text-sm font-medium text-zinc-100">What to understand</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">{step.learning.context}</p>
+              </div>
+            )}
+            {step.learning.help?.message && (
+              <div className="mt-5 border-t border-zinc-800 pt-5">
+                <h2 className="text-sm font-medium text-zinc-100">Getting help</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{step.learning.help.message}</p>
+              </div>
+            )}
+            {step.learning.next_transition && (
+              <div className="mt-5 border-t border-zinc-800 pt-5">
+                <h2 className="text-sm font-medium text-zinc-100">What this unlocks</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">
+                  {step.learning.next_transition.kind === 'next_outcome'
+                    ? `${step.learning.next_transition.title}: ${step.learning.next_transition.outcome}`
+                    : step.learning.next_transition.message}
+                </p>
+              </div>
+            )}
+          </section>
+        )}
 
         {(step.do || step.done_when) && (
           <section aria-label="Step outcome" className="mb-10 border border-zinc-800 bg-zinc-950/50 p-5">
