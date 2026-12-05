@@ -80,7 +80,6 @@ export default function IntegrationCard({ companyId, provider, title, descriptio
 
   const handleConnect = () => {
     // OAuth must leave the app and follow the route handler's provider redirect.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(new URL(`/api/integrations/${provider}/start?companyId=${encodeURIComponent(companyId)}`, window.location.origin).toString());
   };
 
