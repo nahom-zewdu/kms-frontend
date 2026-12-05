@@ -641,6 +641,7 @@ export function StepWorkspace({
           </label>
           <textarea
             id="step-feedback-reason"
+            maxLength={1000}
             value={feedbackReason}
             onChange={(event) => { setFeedbackReason(event.target.value); setFeedbackSaved(false); }}
             maxLength={1000}
