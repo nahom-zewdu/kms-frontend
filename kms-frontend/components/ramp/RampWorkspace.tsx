@@ -260,7 +260,7 @@ export function RampWorkspace({
   useEffect(() => {
     let active = true;
     if (!planId) return;
-    fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/feedback-summary`)
+    fetch(`/api/ramp-plans/${encodeURIComponent(planId)}/feedback-summary?companyId=${encodeURIComponent(companyId)}`)
       .then(async (res) => {
         if (!res.ok) return;
         const data = await res.json().catch(() => ({}));
