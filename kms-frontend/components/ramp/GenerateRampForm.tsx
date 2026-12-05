@@ -72,7 +72,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
             id="ramp-role"
             value={role}
             disabled={loading}
-            onChange={(e) => setRole(e.target.value)}
+            onChange={(e) => { setRole(e.target.value); setError(''); }}
             className="kms-select w-full"
           >
             {ROLES.map((r) => (
@@ -94,7 +94,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
             maxLength={120}
             value={name}
             disabled={loading}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => { setName(e.target.value); setError(''); }}
             placeholder="Asha"
             className="kms-input"
           />
