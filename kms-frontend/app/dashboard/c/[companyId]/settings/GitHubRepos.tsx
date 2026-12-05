@@ -4,7 +4,6 @@
 
 'use client';
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 type Repo = {
   id: number;
@@ -25,7 +24,6 @@ type Baseline = {
 };
 
 export default function GitHubRepos({ companyId }: { companyId: string }) {
-  const router = useRouter();
   const [result, setResult] = useState<{
     companyId: string;
     repos: Repo[];
@@ -122,7 +120,9 @@ export default function GitHubRepos({ companyId }: { companyId: string }) {
       return;
     }
 
-    router.push(`/api/integrations/github/start?companyId=${encodeURIComponent(companyId)}`);
+    // OAuth must leave the app and follow the route handler's provider redirect.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(new URL(`/api/integrations/github/start?companyId=${encodeURIComponent(companyId)}`, window.location.origin).toString());
   };
 
   async function queueIndex(repo: Repo) {
