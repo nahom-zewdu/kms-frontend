@@ -10,8 +10,21 @@ import Link from 'next/link';
 
 type StepStatus = 'not_started' | 'in_progress' | 'completed';
 
+type EvidenceProvenance = {
+  source_revision?: string;
+  source_file?: string;
+  line?: number;
+  observation?: 'direct' | 'derived' | string;
+  call_source_file?: string;
+  call_line?: number;
+  call_observation?: 'direct' | 'derived' | string;
+};
+
 type Evidence = {
   source?: string;
+  kind?: 'direct' | 'derived' | string;
+  relation_type?: string;
+  provenance?: EvidenceProvenance;
   label?: string;
   detail?: string;
   live_status?: 'verified' | 'unverified';
