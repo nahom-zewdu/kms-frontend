@@ -71,6 +71,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
           <select
             id="ramp-role"
             value={role}
+            disabled={loading}
             onChange={(e) => setRole(e.target.value)}
             className="kms-select w-full"
           >
@@ -92,6 +93,7 @@ export function GenerateRampForm({ companyId }: { companyId: string }) {
             autoComplete="name"
             maxLength={120}
             value={name}
+            disabled={loading}
             onChange={(e) => setName(e.target.value)}
             placeholder="Asha"
             className="kms-input"
