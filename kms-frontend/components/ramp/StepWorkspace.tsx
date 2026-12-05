@@ -68,6 +68,9 @@ type Step = {
   order: number;
   title: string;
   why?: string;
+  understand?: string;
+  do?: string;
+  done_when?: string;
   risk_tier?: string;
   owners?: string[];
   status?: StepStatus | string | null;
@@ -485,6 +488,26 @@ export function StepWorkspace({
             </p>
           )}
         </header>
+
+        {(step.do || step.done_when) && (
+          <section aria-label="Step outcome" className="mb-10 border border-zinc-800 bg-zinc-950/50 p-5">
+            {step.do && (
+              <div>
+                <h2 className="text-sm font-medium text-zinc-100">What to do</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">{step.do}</p>
+              </div>
+            )}
+            {step.done_when && (
+              <div className={step.do ? "mt-5 border-t border-zinc-800 pt-5" : ""}>
+                <h2 className="text-sm font-medium text-zinc-100">How to verify the outcome</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">{step.done_when}</p>
+              </div>
+            )}
+            <p className="mt-4 border-t border-zinc-800 pt-3 text-xs text-zinc-600">
+              Progress is self-reported. Marking this step complete does not mean KMS independently verified the outcome.
+            </p>
+          </section>
+        )}
 
         <section aria-labelledby="step-feedback-title" className="mb-10 border border-zinc-800 bg-zinc-950/50 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
