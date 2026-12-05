@@ -784,10 +784,15 @@ export function StepWorkspace({
                 const sourcePath = e.file_path || e.module_path;
                 const evidenceRepo = e.repository_full_name || repo;
                 const evidenceBranch = e.repository_default_branch || step.target?.default_branch || 'HEAD';
-                const href = sourcePath ? githubBlobUrl(evidenceRepo, sourcePath, evidenceBranch) : null;
-                const relatedHref = e.related_file_path
+                // Prefer the exact source revision and line anchors emitted by the
+                // evidence serializer. Branch-based links are only a fallback for
+                // evidence records that do not carry pinned source locations.
+                const href = e.source_url || (sourcePath
+                  ? githubBlobUrl(evidenceRepo, sourcePath, evidenceBranch)
+                  : null);
+                const relatedHref = e.related_source_url || (e.related_file_path
                   ? githubBlobUrl(evidenceRepo, e.related_file_path, evidenceBranch)
-                  : null;
+                  : null);
                 return (
                   <li key={e.record_id || `${e.source || 'evidence'}-${i}`} className="border border-zinc-800 bg-zinc-950/40 px-3 py-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
