@@ -56,6 +56,9 @@ type Step = {
   order: number;
   title: string;
   why?: string;
+  understand?: string;
+  do?: string;
+  done_when?: string;
   risk_tier?: string;
   owners?: string[];
   status?: StepStatus | string | null;
@@ -479,9 +482,14 @@ export function RampWorkspace({
                     </div>
                   </div>
 
-                  {s.why && (
+                  {(s.understand || s.why) && (
                     <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                      {s.why}
+                      {s.understand || s.why}
+                    </p>
+                  )}
+                  {s.do && (
+                    <p className="mt-3 border-l border-zinc-800 pl-3 text-xs leading-relaxed text-zinc-500">
+                      <span className="text-zinc-400">Next action: </span>{s.do}
                     </p>
                   )}
                   {(s.implementation_boundary || (s.implementation_branches || []).length > 0) && (
