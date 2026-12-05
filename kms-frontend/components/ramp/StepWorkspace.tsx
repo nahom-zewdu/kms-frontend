@@ -482,17 +482,45 @@ export function StepWorkspace({
               </button>
             )}
             {status === 'in_progress' && (
-              <button
-                type="button"
-                disabled={isUpdating}
-                onClick={() => updateStatus('completed')}
-                className="bg-zinc-100 text-zinc-900 px-3 py-1.5 text-xs font-medium disabled:opacity-40"
-              >
-                {isUpdating ? 'Saving…' : 'Mark complete'}
-              </button>
+              <>
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() => updateStatus('completed')}
+                  className="bg-zinc-100 text-zinc-900 px-3 py-1.5 text-xs font-medium disabled:opacity-40"
+                >
+                  {isUpdating ? 'Saving…' : 'Mark complete'}
+                </button>
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() => updateStatus('not_started')}
+                  className="border border-zinc-700 px-3 py-1.5 text-xs text-zinc-400 hover:border-zinc-500 disabled:opacity-40"
+                >
+                  Reset to not started
+                </button>
+              </>
             )}
             {status === 'completed' && (
-              <span className="text-xs text-emerald-200">Completed</span>
+              <>
+                <span className="text-xs text-emerald-200">Completed</span>
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() => updateStatus('in_progress')}
+                  className="border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:border-zinc-500 disabled:opacity-40"
+                >
+                  Reopen step
+                </button>
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() => updateStatus('not_started')}
+                  className="border border-zinc-700 px-3 py-1.5 text-xs text-zinc-400 hover:border-zinc-500 disabled:opacity-40"
+                >
+                  Reset to not started
+                </button>
+              </>
             )}
           </div>
 
