@@ -23,7 +23,7 @@ test('forwards the verified Supabase access token unchanged to the Ramp plan end
   );
 
   assert.equal(calls.length, 1);
-  const expectedBase = (process.env.NLP_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+  const expectedBase = process.env.NLP_API_URL || 'http://localhost:8000';
   assert.equal(
     calls[0].url,
     `${expectedBase}/ramp-plans?company_id=${companyId}&role=${role}`
