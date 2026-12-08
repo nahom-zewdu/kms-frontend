@@ -70,6 +70,12 @@ export function WorkSessionWorkspace({
   if (!session) return null;
 
   const verification = session.task.source_verification;
+  const investigationSections: { label: string; entries: unknown[] | undefined }[] = [
+    { label: 'System context', entries: session.investigation?.system_context },
+    { label: 'Behavior to trace', entries: session.investigation?.behavior_to_trace },
+    { label: 'Verification', entries: session.investigation?.verification },
+    { label: 'Open questions', entries: session.investigation?.unknowns },
+  ];
 
   return (
     <div className="max-w-4xl space-y-8">
@@ -123,12 +129,7 @@ export function WorkSessionWorkspace({
       <section className="space-y-3">
         <h2 className="text-sm font-medium text-zinc-100">Investigation</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {[
-            ['System context', session.investigation?.system_context],
-            ['Behavior to trace', session.investigation?.behavior_to_trace],
-            ['Verification', session.investigation?.verification],
-            ['Open questions', session.investigation?.unknowns],
-          ].map(([label, entries]) => (
+          {investigationSections.map(({ label, entries }) => (
             <div key={String(label)} className="kms-card p-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm text-zinc-300">{label}</h3>
