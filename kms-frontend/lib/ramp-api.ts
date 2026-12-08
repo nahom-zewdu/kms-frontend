@@ -34,7 +34,11 @@ export async function fetchRampApi(
   headers.set('Authorization', `Bearer ${accessToken}`);
   headers.set('X-Company-Id', companyId);
 
-  return fetcher(`${NLP_API_URL.replace(/\/+$/, '')}/${resource}${resource === 'ramp-work-sessions' ? path.slice('/work-sessions'.length) : path}`, {
+  const resourcePath = resource === 'ramp-work-sessions'
+    ? path.slice('/work-sessions'.length)
+    : path;
+
+  return fetcher(`${NLP_API_URL.replace(/\\/+$/, '')}/${resource}${resourcePath}`, {
     ...request,
     cache: 'no-store',
     headers,
