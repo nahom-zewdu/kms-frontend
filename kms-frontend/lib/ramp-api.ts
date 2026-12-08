@@ -25,8 +25,10 @@ export async function fetchRampApi(
   }
 
   if (!path.startsWith('?') && !path.startsWith('/')) {
-    throw new Error('Ramp API path must be relative to /ramp-plans.');
+    throw new Error('Ramp API path must be relative to a supported Ramp resource.');
   }
+
+  const resource = path.startsWith('/work-sessions') ? 'ramp-work-sessions' : 'ramp-plans';
 
   const headers = new Headers(request.headers);
   headers.set('Authorization', `Bearer ${accessToken}`);
