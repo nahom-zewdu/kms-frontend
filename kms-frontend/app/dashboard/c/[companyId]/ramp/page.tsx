@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Route } from 'lucide-react';
 import { GenerateRampForm } from '@/components/ramp/GenerateRampForm';
+import { StartWorkSessionForm } from '@/components/ramp/StartWorkSessionForm';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -51,12 +52,12 @@ export default async function RampIndexPage({
       <PageHeader
         kicker="Workspace"
         title="Ramp"
-        description="Help a new engineer understand this codebase, follow key implementation paths, and find a safe place to start."
+        description="Understand a real engineering task in the context of your company's codebase. Start with an issue or describe the work."
       />
 
       <section aria-labelledby="active-ramps-heading" className="mb-8">
         <h2 id="active-ramps-heading" className="mb-3 text-sm font-medium text-zinc-300">
-          Active ramps
+          Existing role-based onboarding plans
         </h2>
 
         {error ? (
@@ -97,18 +98,27 @@ export default async function RampIndexPage({
         )}
       </section>
 
-      {canGenerate && (
-        repositoryError ? (
+      <section aria-labelledby="work-session-heading" className="mb-10">
+        <h2 id="work-session-heading" className="mb-3 text-sm font-medium text-zinc-300">
+          Work sessions
+        </h2>
+        {repositoryError ? (
           <div className="kms-card border border-amber-900/60 p-4 text-sm text-amber-200" role="status">
-            Repository readiness could not be checked. An admin should verify GitHub indexing in company settings before generating a new ramp.
+            Repository readiness could not be checked. Refresh or ask an admin to verify GitHub indexing.
           </div>
         ) : readyRepositories.length > 0 ? (
-          <GenerateRampForm companyId={companyId} />
+          <StartWorkSessionForm
+            companyId={companyId}
+            repositories={readyRepositories.map((repository) => ({
+              id: repository.id,
+              full_name: repository.full_name,
+            }))}
+          />
         ) : (
           <div className="kms-card space-y-2 p-4 sm:p-5">
             <h2 className="text-sm font-medium text-zinc-200">Connect and index a repository</h2>
             <p className="text-sm leading-6 text-zinc-500">
-              Ramp plans are generated from indexed repository evidence. Connect GitHub and finish indexing at least one repository before generating a plan.
+              A work session needs a company-connected repository with a completed baseline. Connect GitHub and finish indexing before starting.
             </p>
             {membership.role === 'admin' ? (
               <Link href={`/dashboard/c/${companyId}/settings`} className="kms-btn-secondary inline-flex mt-2">
@@ -118,8 +128,19 @@ export default async function RampIndexPage({
               <p className="text-xs text-zinc-600">Ask a company admin to connect GitHub and index a repository.</p>
             )}
           </div>
-        )
-      )}
+        )}
+      </section>
+
+      {canGenerate && readyRepositories.length > 0 ? (
+        <details className="mt-8">
+          <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-300">
+            Legacy role-based plan generator
+          </summary>
+          <div className="mt-3">
+            <GenerateRampForm companyId={companyId} />
+          </div>
+        </details>
+      ) : null}
     </div>
   );
 }
