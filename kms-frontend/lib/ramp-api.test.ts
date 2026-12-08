@@ -63,3 +63,20 @@ test('preserves Ramp 401 and 403 responses without treating them as local sessio
     assert.equal(response.status, status);
   }
 });
+
+
+test('routes task work-session paths to the dedicated NLP work-session resource', async () => {
+  const calls: string[] = [];
+  const response = await fetchRampApi(
+    '/work-sessions/session-123',
+    { accessToken: 'user-access-token-value', companyId: 'company-123' },
+    async (input) => {
+      calls.push(String(input));
+      return new Response('{"session":{"id":"session-123"}}', { status: 200 });
+    }
+  );
+
+  const expectedBase = (process.env.NLP_API_URL || 'http://localhost:8000').replace(/\\/+$/, '');
+  assert.deepEqual(calls, [expectedBase + '/ramp-work-sessions/session-123']);
+  assert.equal(response.status, 200);
+});
